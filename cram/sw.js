@@ -1,5 +1,5 @@
 // 844 冲刺：先走网络（有更新就拿到新的），断网时用缓存。
-const CACHE = 'cram844-2938b33caf55';
+const CACHE = 'cram844-d36a187cd49f';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
