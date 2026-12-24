@@ -210,13 +210,44 @@ dl { margin: 0; }
 
   <div class="group-h">第 1 周 · 规则和数学</div>
 
+  <details class="k" id="k-arena"><summary>在哪打：PokerArena 现金桌</summary><div class="kb">
+    <p class="plain">四周的实战都在 PokerArena 的现金桌（Cash Games）。它是 6 人桌、真人对手、游戏币，打完有免费的赛后分析，和这份计划学的玩法完全一致。</p>
+    <h4>怎么进</h4>
+    <ol>
+      <li>点底部中间的 PLAY，在 CASH GAMES 里选 <b>1/2</b>。</li>
+      <li>点 PLAY 200。买入 200 筹码，大盲是 2，正好 100 个大盲。</li>
+      <li>打满 30 分钟就离桌，不用等到输光或翻倍。</li>
+    </ol>
+    <h4>筹码纪律</h4>
+    <ul>
+      <li><b>只打 1/2。</b>2/5 的盲注是它的两倍半，同样的错误代价也是两倍半。总筹码至少够 2/5 桌 10 个买入之前不要上去。</li>
+      <li><b>一天最多输 2 个买入（400）。</b>输到了就停，把剩下的时间拿来复盘。</li>
+      <li>筹码输光后怎么补，App 里的规则以它自己的说明为准。省着用。</li>
+    </ul>
+    <h4>评分怎么看</h4>
+    <ul>
+      <li>现金桌的 Skill score 和 Cash rating 是 GTO Wizard 按你每个决定离求解器打法有多近算的，不是按输赢。</li>
+      <li>把它当进度条：每周周测那天记一次，看趋势，不看单天。</li>
+      <li>筹码输了但评分涨了，说明打得对、运气差。筹码赢了但评分掉了，说明这次是运气。</li>
+      <li>第 4 周你会针对对手的毛病调整打法，这种调整可能被评分当成偏差。评分小幅下降是正常的。</li>
+    </ul>
+    <h4>赛后分析怎么用</h4>
+    <ul>
+      <li>每天复盘的 3 手，优先从分析标出的失误里挑。</li>
+      <li>先自己想"为什么这是错的"，想不出再看它的解释，然后记进错题本。</li>
+      <li>更细的分析需要付费，这四周用免费的部分就够。</li>
+    </ul>
+    <div class="note"><b>关于对手：</b>来这里打的人多半也在学，未必是"什么都跟"的类型。前三周按标准打法打；知识库里凡是写"遇到跟注站"的调整，要先在桌上看到证据再用。</div>
+    <p class="small muted">Heads Up 是一对一，起手牌要比 6 人桌宽得多，这四周先不打。Play with Friends 可以和朋友开桌，随意。</p>
+  </div></details>
+
   <details class="k" id="k-start4"><summary>上桌四条：看完就能打</summary><div class="kb">
     <p class="plain">这四条是为了让你不乱打，不是最优打法。第 2 周学了位置和范围会逐条细化。</p>
     <ol>
       <li><b>只玩好牌。</b>对子、两张都是 T 以上的牌、带 A 的同花，其余全弃。这大约是两成的牌，弃掉八成是正常的。</li>
       <li><b>要玩就加注。</b>前面没人加注时，自己加到 2.5 到 3 个大盲。不要只跟一个大盲进去（这叫跛入）。</li>
       <li><b>翻牌后看中没中。</b>中了顶对或更好就下注，大约半个底池；没中就过牌，别人下注就弃。</li>
-      <li><b>先别诈唬。</b>游戏币桌上的人什么都跟，诈唬基本是送筹码。</li>
+      <li><b>先别诈唬。</b>新手分不清什么时候该诈唬，诈唬错了就是送筹码。先把价值下注打对。</li>
     </ol>
     <details class="qa"><summary>手里 <span data-c="Kh 7d"></span>，前面没人入池，打不打？</summary><p>弃。K7 不同花不在"两张都是 T 以上"里，也不是对子或同花 A。</p></details>
     <details class="qa"><summary>手里 <span data-c="As Qd"></span>，翻牌 <span data-c="Qh 8c 3s"></span>，怎么打？</summary><p>顶对加最大的踢脚，下注半个底池左右。更差的 Q 和各种对子会跟你。</p></details>
@@ -393,7 +424,7 @@ dl { margin: 0; }
     <h4>半诈唬</h4>
     <p>手里有听牌时下注叫半诈唬：对手弃牌你直接赢，对手跟注你还有出路。所以半诈唬需要的弃牌率比纯诈唬低。MIT 讲义给的速算：所需弃牌率 ≈ 下注 ÷（底池 + 下注）− 1.5 × 你的胜率。</p>
     <p>例子：转牌底池 775，你下注 450，手里两头顺约 16% 胜率。纯诈唬要 37% 的弃牌率；半诈唬只要 37% − 24% = 13% 左右。</p>
-    <div class="note"><b>游戏币桌提醒：</b>对手几乎不弃牌时，弃牌率接近 0，纯诈唬是亏的。半诈唬也要少做，改成便宜地看牌。</div>
+    <div class="note"><b>遇到跟注站：</b>对手几乎不弃牌时，弃牌率接近 0，纯诈唬是亏的。半诈唬也要少做，改成便宜地看牌。</div>
     <details class="qa"><summary>河牌底池 350，你什么都没有，下注 150 诈唬。对手至少要弃多少次才不亏？</summary><p>150 ÷（350 + 150）= 30%。</p></details>
   </div></details>
 
@@ -439,7 +470,7 @@ dl { margin: 0; }
     <ul>
       <li>UTG、HJ、CO、BTN：加到 2.5 个大盲。</li>
       <li>SB：加到 3 个大盲。</li>
-      <li>游戏币桌上如果大家都跟：加到 3 到 4 个大盲；前面每有一个跛入的人，再多加 1 个大盲。</li>
+      <li>前面有人跛入：加到 3 到 4 个大盲，每多一个跛入的人再多加 1 个大盲。</li>
     </ul>
     <div class="note"><b>这是简化版。</b>各位置的比例对齐常见求解器结果（UTG 约 17%、HJ 约 21%、CO 约 28%、BTN 约 45%），但求解器在边缘牌上是"有时加注有时弃"，这里一律取整。边缘的那几手牌记不准不要紧，先记住形状：位置越靠后，范围越宽。</div>
     <h4>怎么背</h4>
@@ -489,7 +520,7 @@ dl { margin: 0; }
     <ul>
       <li>QQ+、AK：继续。可以再加注回去（4-bet），也可以跟。</li>
       <li>JJ、TT、AQs：有位置时可以跟，没位置倾向弃。</li>
-      <li>其余弃牌。游戏币桌上的 3-bet 普遍偏强，弃掉不丢人。</li>
+      <li>其余弃牌。入门级别的桌上 3-bet 普遍偏强，弃掉不丢人。</li>
     </ul>
     <h4>新手常犯的错</h4>
     <ul>
@@ -542,7 +573,7 @@ dl { margin: 0; }
       </tbody>
     </table></div>
     <p>单挑时这样打。三个人以上进了底池，总有人中了牌，持续下注要收紧很多：没牌就过牌。</p>
-    <div class="note"><b>游戏币桌调整：</b>对手不管什么牌面都跟。干燥面的小注诈唬收益下降，改成"中了才下注，下注就下大一点"。</div>
+    <div class="note"><b>遇到跟注站：</b>对手不管什么牌面都跟时，干燥面的小注诈唬收益下降，改成"中了才下注，下注就下大一点"。</div>
     <h4>新手常犯的错</h4>
     <ul>
       <li>翻前加注了，翻后不管什么牌面都下注。</li>
@@ -583,7 +614,7 @@ dl { margin: 0; }
       </tbody>
     </table></div>
     <details class="qa"><summary>河牌对手下注一个底池。按基准你手里能赢诈唬的牌至少要跟多少？</summary><p>S = 1，1 ÷（1 + 1）= 50%。把能赢诈唬的牌从强到弱排好，跟前一半。</p></details>
-    <details class="qa"><summary>游戏币桌上的对手河牌几乎从不诈唬，他突然下了大注，你拿顶对弱踢脚，怎么办？</summary><p>弃。基准说要跟一半，但那是针对会诈唬的对手。他不诈唬，你的抓诈牌就没东西可抓。</p></details>
+    <details class="qa"><summary>一个对手河牌几乎从不诈唬，他突然下了大注，你拿顶对弱踢脚，怎么办？</summary><p>弃。基准说要跟一半，但那是针对会诈唬的对手。他不诈唬，你的抓诈牌就没东西可抓。</p></details>
   </div></details>
 
   <div class="group-h">第 4 周 · 实战和复盘</div>
@@ -646,13 +677,13 @@ dl { margin: 0; }
     <p>挑牌的优先级：输得最多的一手、最犹豫的一手、赢了但不知道为什么的一手。</p>
     <h4>心态</h4>
     <ul>
-      <li>连输三个买入就停，当天不再打。上头（tilt）时做的决定最贵。</li>
+      <li>一天输掉 2 个买入就停，当天不再打。上头（tilt）时做的决定最贵。</li>
       <li>被人用烂牌反超是常事。你 80% 赢的局面，五次里就该输一次。</li>
       <li>一天的输赢说明不了什么，几千手之后才看得出水平。</li>
     </ul>
     <h4>纪律</h4>
     <ul>
-      <li>这四周只用游戏币。这个水平上真钱桌基本是送钱，国内线上真钱扑克也不合法。</li>
+      <li>这四周只用游戏币，在 PokerArena 的 1/2 现金桌打。这个水平上真钱桌基本是送钱，国内线上真钱扑克也不合法。</li>
       <li>打牌时不要开着 GTO Wizard 查。对局中使用这类工具属于违规，查答案放在复盘时。</li>
     </ul>
   </div></details>
@@ -789,7 +820,7 @@ dl { margin: 0; }
     <li>留一点诈唬。</li>
     <li>在边缘处剥削。</li>
   </ul>
-  <div class="note"><b>和你现阶段的关系：</b>游戏币桌的对手离均衡很远，最后一部分"剥削"最有用。前面的公式用来理解"为什么对跟注站不诈唬"：他的跟注比例远高于 1 ÷（1 + S）。</div>
+  <div class="note"><b>和你现阶段的关系：</b>PokerArena 的评分就是按这一讲的基准打分的，前面的公式值得听懂。最后一部分"剥削"在第 4 周用。公式也解释了"为什么对跟注站不诈唬"：他的跟注比例远高于 1 ÷（1 + S）。</div>
   <h4>看完应该能回答</h4>
   <ul>
     <li>对手下注半个底池，你能赢诈唬的牌至少跟多少？</li>
@@ -810,36 +841,36 @@ const WEEKS = [
 const GTO = { x: 'GTO Wizard 练 10 手（免费额度），错的记进错题本', url: 'https://gtowizard.com' };
 /* learn 项：{v:视频id} {k:知识条目id} {q:练习id,t:文字} {x:文字,url?,opt?} */
 const DAYS = [
-  { t: '先玩起来', learn: [{ v: 'v0' }, { k: 'rank' }, { k: 'start4' }, { x: '注册 GTO Wizard 免费账号（网页版，不用下载），第 2 周开始用', url: 'https://gtowizard.com' }], play: '只求把流程走顺：轮到谁、能做什么动作、摊牌谁赢。照上桌四条打。', review: '记 3 手没看懂谁赢、或不知道能做什么动作的牌。' },
+  { t: '先玩起来', learn: [{ v: 'v0' }, { k: 'rank' }, { k: 'start4' }, { x: '注册 GTO Wizard 免费账号（网页版，不用下载），第 2 周开始用', url: 'https://gtowizard.com' }, { k: 'arena' }], play: '只求把流程走顺：轮到谁、能做什么动作、摊牌谁赢。照上桌四条打。', review: '今天重点记没看懂谁赢、或不知道能做什么动作的牌。' },
   { t: '一手牌怎么走', learn: [{ v: 'r1' }, { k: 'flow' }, { q: 'rank', t: '牌型题做 10 题' }], play: '留意每一轮从谁开始行动。没人下注时记得可以过牌。' },
   { t: '位置', learn: [{ v: 'r2' }, { k: 'pos' }], play: '每手牌先看自己在哪个位置。UTG 和 HJ 只玩最好的牌。' },
   { t: '底池赔率', learn: [{ v: 'r3' }, { k: 'odds' }, { q: 'pot', t: '赔率题做 10 题' }], play: '每次面对下注，先在心里算出需要多少胜率。' },
   { t: '出路和 2/4 法则', learn: [{ k: 'outs' }, { q: 'pot', t: '赔率题做 10 题' }], play: '有听牌时数出路：几张？下一张中的概率是多少？' },
   { t: '隐含赔率、弃牌率、半诈唬', learn: [{ k: 'implied' }, { v: 'm3', opt: true }], play: '跟注听牌前问一句：中了以后，他还会付钱吗？' },
-  { t: '第 1 周周测', learn: [{ q: 'pot', t: '周测：赔率题 20 题，目标对 17 题' }, { q: 'rank', t: '牌型题 10 题' }], play: '照常打 30 分钟。', review: '周复盘：翻一遍这周的错题，出现最多的是哪一类错误？写一条进错题本。' },
+  { t: '第 1 周周测', learn: [{ q: 'pot', t: '周测：赔率题 20 题，目标对 17 题' }, { q: 'rank', t: '牌型题 10 题' }], play: '照常打 30 分钟。', review: '周复盘：翻一遍这周的错题，出现最多的是哪一类错误？写一条进错题本，同时记下 PokerArena 的 Skill score。' },
   { t: '范围和组合数', learn: [{ v: 'r4' }, { k: 'range' }], play: '对手加注时，试着说出他的范围，不猜具体哪手牌。' },
   { t: 'UTG 和 HJ 的加注范围', learn: [{ k: 'rfi', t: '范围表：背 UTG 和 HJ' }, { q: 'pre', t: '翻前题做 10 题' }, GTO], play: '前位严格按表。表外的牌再好看也弃。' },
   { t: 'CO 和 BTN', learn: [{ k: 'rfi', t: '范围表：背 CO 和 BTN' }, { q: 'pre', t: '翻前题做 10 题' }, GTO], play: '后位没人入池时放宽。数一数今天按钮位偷到几次盲注。' },
   { t: '小盲和大盲', learn: [{ k: 'blinds' }, GTO], play: '小盲不补盲；大盲面对加注先算价格再决定。' },
   { t: '别人先加注了怎么办', learn: [{ k: 'vsraise' }, GTO], play: '面对加注只有三种牌：再加注的、有位置才跟的、弃的。' },
   { t: '新手常见错误', learn: [{ v: 'r6' }, { v: 'r7' }, { v: 'j5', opt: true }, GTO], play: '对照视频里的错误清单，今天抓自己一次现行。' },
-  { t: '第 2 周周测', learn: [{ q: 'pre', t: '周测：翻前题 20 题，目标对 17 题' }, GTO], play: '照常打 30 分钟。', review: '周复盘：哪个位置错得最多？明天开打前再看一遍那个位置的表。' },
+  { t: '第 2 周周测', learn: [{ q: 'pre', t: '周测：翻前题 20 题，目标对 17 题' }, GTO], play: '照常打 30 分钟。', review: '周复盘：哪个位置错得最多？明天开打前再看一遍那个位置的表。记下 Skill score，和上周比。' },
   { t: '价值还是诈唬', learn: [{ k: 'value' }, { v: 'p1' }], play: '每次下注前默念：价值，还是诈唬？' },
   { t: '牌面结构和持续下注', learn: [{ k: 'board' }, { v: 'j8' }], play: '翻牌一发出来，先判断干燥还是湿润、对谁有利，再行动。' },
   { t: '翻牌圈问自己什么', learn: [{ v: 'p2' }, { v: 'p3' }], play: '多人底池没中就过牌，不做持续下注。' },
   { t: '该跟多少、该诈唬多少', learn: [{ k: 'mdf' }, { v: 'm8', opt: true }], play: '面对河牌下注：我这手是价值牌、抓诈牌还是该弃的牌？' },
   { t: 'BTN 对大盲：A、K 高干燥面', learn: [{ x: '在 GTO Wizard 查一个 A 或 K 高的干燥翻牌（BTN 加注、大盲跟）。先写下自己的打法，再看答案', url: 'https://gtowizard.com' }, { v: 'p4' }], play: '在按钮位被大盲跟注时，留意翻牌属于哪一类。' },
   { t: 'BTN 对大盲：低连张面', learn: [{ x: '在 GTO Wizard 查一个低而连的翻牌（如 7 6 5）。先写后查，和昨天的牌面对比', url: 'https://gtowizard.com' }, { v: 'p5' }], play: '低连张面没中就多过牌，别硬下注。' },
-  { t: '第 3 周周测', learn: [{ x: '周测：回看本周 10 次下注，逐个标出价值或诈唬。标不出来的记进错题本' }, { k: 'value', t: '重做"价值还是诈唬"的自测题' }], play: '照常打 30 分钟。', review: '周复盘：这周有几次下注说不清目的？下周目标是 0 次。' },
+  { t: '第 3 周周测', learn: [{ x: '周测：回看本周 10 次下注，逐个标出价值或诈唬。标不出来的记进错题本' }, { k: 'value', t: '重做"价值还是诈唬"的自测题' }], play: '照常打 30 分钟。', review: '周复盘：这周有几次下注说不清目的？下周目标是 0 次。记下 Skill score，和上周比。' },
   { t: '认人：四种玩家', learn: [{ v: 'r5' }, { k: 'types' }], play: '给桌上每个人贴一个标签：跟注站、岩石、松凶、紧凶。' },
   { t: '对付跟注站', learn: [{ v: 'j2' }], play: '找出桌上的跟注站。对他只做价值下注，下大一点。' },
   { t: '对付紧的人', learn: [{ v: 'j3' }, { v: 'j4', opt: true }], play: '紧的人在盲位时多偷盲；他加注时没有强牌就弃。' },
   { t: '下注尺度和后两条街', learn: [{ k: 'sizing' }, { v: 'r8' }], play: '每次下注前先定目的，再定大小。' },
-  { t: '复盘和心态', learn: [{ k: 'review' }, { v: 'x1' }], play: '连输三个买入就停。' },
+  { t: '复盘和心态', learn: [{ k: 'review' }, { v: 'x1' }], play: '今天输掉 2 个买入就停。' },
   { t: '补最弱的一项', learn: [{ x: '重做错得最多的那套题（赔率题或翻前题）' }, { v: 'j22', opt: true }, { v: 'j18', opt: true }], play: '照常打 30 分钟，四周的要点全用上。' },
-  { t: '总复盘', learn: [{ x: '翻一遍错题本，写下最常犯的三个错' }, { k: 'next' }], play: '最后一天，轻松打 30 分钟。', review: '写一句话总结这四周，记进错题本。' }
+  { t: '总复盘', learn: [{ x: '翻一遍错题本，写下最常犯的三个错' }, { k: 'next' }], play: '最后一天，轻松打 30 分钟。', review: '写一句话总结这四周，连同四周的 Skill score 变化一起记进错题本。' }
 ];
-const KTITLE = { start4: '上桌四条', rank: '牌型大小', flow: '一手牌怎么走', pos: '六个位置', odds: '期望值和底池赔率', outs: '出路和 2/4 法则', implied: '隐含赔率、弃牌率、半诈唬', range: '范围和组合数', rfi: '翻前率先加注范围表', blinds: '小盲和大盲怎么打', vsraise: '别人先加注了怎么办', value: '牌力四分类：价值还是诈唬', board: '牌面结构和持续下注', mdf: '该跟多少、该诈唬多少', types: '四种玩家和对付办法', sizing: '下注尺度和后两条街', review: '复盘四问、心态和纪律', next: '决定要不要付费' };
+const KTITLE = { arena: '在哪打：PokerArena 现金桌', start4: '上桌四条', rank: '牌型大小', flow: '一手牌怎么走', pos: '六个位置', odds: '期望值和底池赔率', outs: '出路和 2/4 法则', implied: '隐含赔率、弃牌率、半诈唬', range: '范围和组合数', rfi: '翻前率先加注范围表', blinds: '小盲和大盲怎么打', vsraise: '别人先加注了怎么办', value: '牌力四分类：价值还是诈唬', board: '牌面结构和持续下注', mdf: '该跟多少、该诈唬多少', types: '四种玩家和对付办法', sizing: '下注尺度和后两条街', review: '复盘四问、心态和纪律', next: '决定要不要付费' };
 const QK = { rank: 'rank', pot: 'odds', pre: 'rfi' };
 const BV = 'https://www.bilibili.com/video/';
 const JM = BV + 'BV1nzkXBREJn?p=';
@@ -847,7 +878,7 @@ const VGROUPS = [
   { id: 'start', name: '先看这一个', note: '看完加上"上桌四条"就能开打。' },
   { id: 'ronnie', name: 'Ronnie肉泥poker · 入门教程（主线）', note: '每集 5 到 14 分钟，按计划一天一集。' },
   { id: 'ronnie2', name: 'Ronnie肉泥poker · 新手提高系列', note: '第 3、4 周用。' },
-  { id: 'jm', name: '剑门旅人《Poker基本功》（实战补充，挑着看）', note: '讲怎么赢普通玩家，和游戏币桌最对口。全套 24 集，这里只列计划里用到的。' },
+  { id: 'jm', name: '剑门旅人《Poker基本功》（实战补充，挑着看）', note: '讲怎么赢普通玩家，对付松散的对手最管用。全套 24 集，这里只列计划里用到的。PokerArena 的对手未必这么松，先看到证据再照搬。' },
   { id: 'mit', name: 'MIT 15.S50（选修，带讲义导读）', note: '研究生课程，偏难。链接是 B 站中英字幕版。' }
 ];
 const VIDS = [
@@ -945,8 +976,8 @@ function tasksOf(n) {
     else { t.text = it.x; t.url = it.url; }
     list.push(t);
   });
-  list.push({ id: 'd' + n + '-p', seg: 'play', text: '游戏币 6 人桌打 30 分钟。' + d.play });
-  list.push({ id: 'd' + n + '-r', seg: 'review', text: d.review || '挑 3 手复盘，记进错题本。优先挑输得最多的、最犹豫的。', notes: true });
+  list.push({ id: 'd' + n + '-p', seg: 'play', text: 'PokerArena 现金桌（Cash Games，1/2）打 30 分钟。' + d.play });
+  list.push({ id: 'd' + n + '-r', seg: 'review', text: (d.review ? d.review + ' ' : '') + '看 PokerArena 的赛后分析，从它标出的失误里挑 3 手记进错题本；没有标出的就挑输得最多的、最犹豫的。', notes: true });
   return list;
 }
 function dayStat(n) { const ts = tasksOf(n).filter(t => !t.opt); return { done: ts.filter(t => S.done[t.id]).length, all: ts.length }; }
@@ -987,7 +1018,7 @@ function renderToday() {
 
 function renderPlan() {
   const el = $('v-plan'), ti = todayIndex();
-  let h = '<div class="card"><h2 class="h2">四周计划</h2><p class="muted small">每天 60 分钟：学 10 到 15 分钟，打 30 分钟，复盘 10 到 15 分钟。全程只学一种玩法：6 人现金桌、100 个大盲。点任意一天看当天任务。</p>' +
+  let h = '<div class="card"><h2 class="h2">四周计划</h2><p class="muted small">每天 60 分钟：学 10 到 15 分钟，打 30 分钟，复盘 10 到 15 分钟。全程只学一种玩法：6 人现金桌、100 个大盲。实战都在 PokerArena 的现金桌。点任意一天看当天任务。</p>' +
     '<div class="row"><label class="field" style="flex:1 1 160px">开始日期<input class="date" type="date" id="plan-date" value="' + (S.start || '') + '"></label></div></div>';
   for (let w = 1; w <= 4; w++) {
     const wk = WEEKS[w - 1];
