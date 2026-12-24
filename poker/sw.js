@@ -1,5 +1,5 @@
 // 德扑 28 天的离线缓存。先用缓存里的文件（没网也能开），同时在后台取新版，下次打开生效。
-const CACHE = 'poker28-v3';
+const CACHE = 'poker28-v4';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (event) => {
