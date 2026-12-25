@@ -1,6 +1,7 @@
-// 周易六十四卦的离线存储（版本 a5f390d2b4）。
-// 先用设备上存的文件（没网也能开）；页面和卦文同时在后台取新版，下次打开生效；字体和图标的文件名带指纹，存一次就不再取。
-const FILES = ["./","data.enc","manifest.webmanifest","fonts/song.88260610f8.woff2","fonts/kai.45bc676a66.woff2","icon-180.png","icon-192.png","icon-512.png"];
+// 周易六十四卦的离线存储（版本 d40d033bfc）。
+// 页面和卦文：有网先取新的（最多等 3 秒），没网或太慢就用设备上存的那份，所以更新在联网后第一次打开就生效。
+// 字体和图标的文件名带指纹，存一次就不再取。
+const FILES = ["./","data.enc","manifest.webmanifest","fonts/song.88260610f8.woff2","fonts/kai.45bc676a66.woff2","icon-180.c87c10606c.png","icon-192.2124617a50.png","icon-512.752e4557e7.png"];
 const FIXED = /\.(woff2|png)$/;
 const keyOf = (url) => new URL(url, self.registration.scope).pathname.replace(/index\.html$/, '');
 
@@ -48,15 +49,28 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+let slowUntil = 0;   // 刚等满 3 秒还没等到：接下来半分钟不再等，直接用设备上存的（页面和卦文不必各等一次）
+const offline = () => new Response('没有网络，设备上也没有存好的文件。连上网后再打开一次。', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
-  const fixed = FIXED.test(new URL(request.url).pathname);
-  const fresh = fixed ? null : refresh(request);
-  if (fresh) event.waitUntil(fresh.catch(() => undefined));
+  const stored = () => load(request.url).catch(() => undefined);
+  if (FIXED.test(new URL(request.url).pathname)) {
+    event.respondWith(stored().then((hit) => hit || refresh(request)).catch(offline));
+    return;
+  }
+  const fresh = refresh(request);
+  event.waitUntil(fresh.catch(() => undefined));          // 等得太久时先给旧的，新的仍在后台存好
+  const patient = Date.now() >= slowUntil;
+  const waited = new Promise((resolve) => setTimeout(() => resolve('slow'), patient ? 3000 : 0));
   event.respondWith(
-    load(request.url).catch(() => undefined)
-      .then((hit) => hit || fresh || refresh(request))
-      .catch(() => new Response('没有网络，设备上也没有存好的文件。连上网后再打开一次。', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }))
+    Promise.race([fresh.then((response) => (response.ok ? response : undefined), () => undefined), waited])
+      .then((response) => {
+        if (response !== 'slow') return response || stored().then((hit) => hit || fresh);
+        if (patient) slowUntil = Date.now() + 30000;
+        return stored().then((hit) => hit || fresh);
+      })
+      .catch(offline)
   );
 });
