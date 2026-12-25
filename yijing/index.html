@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-@font-face { font-family: "Noto Serif SC"; font-weight: 400 900; font-display: swap; src: url("fonts/song.1552d7f342.woff2") format("woff2"); }
-@font-face { font-family: "LXGW WenKai"; font-weight: 400; font-display: swap; src: url("fonts/kai.932dd72762.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif SC"; font-weight: 400 900; font-display: swap; src: url("fonts/song.88260610f8.woff2") format("woff2"); }
+@font-face { font-family: "LXGW WenKai"; font-weight: 400; font-display: swap; src: url("fonts/kai.45bc676a66.woff2") format("woff2"); }
 /* 版式：一页古籍。单栏居中，文武边框的卷首（卦象 + 大字卦名 + 竖排大象），其后依次是总览、详解、总论。
    配色取《坤·文言》“天玄而地黄”：浅色是地黄的纸，深色是天玄的夜；朱砂只用在印章、爻位和标签上。
    经传原文用粗宋体大字，译文和注用楷体，像正文旁的批注。 */
@@ -267,6 +267,10 @@ main { padding: 2.6rem 0 3rem; outline: none; }
 .subsec .orig { font-size: 1.28rem; }
 .summary p { text-indent: 2em; line-height: 2.1; }
 .summary p + p { margin-top: 0.8rem; }
+.errata { margin-top: 1.8rem; padding-top: 1rem; border-top: 1px dotted var(--rule); font-family: var(--kai); font-size: 0.92rem; line-height: 1.9; color: var(--ink-soft); }
+.errata h3 { margin: 0; font: inherit; letter-spacing: 0.2em; color: var(--huang); }
+.errata p { margin: 0; }
+.errata ul { margin: 0.2rem 0 0; padding-left: 1.3em; }
 
 .struct { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
 .struct dt, .struct dd { margin: 0; padding: 0.7rem 0; border-top: 1px dotted var(--rule); line-height: 1.9; }
@@ -298,6 +302,45 @@ table.tri .hex { --w: 1.9rem; --h: 0.24rem; --gap: 0.24rem; }
 .example .hex { --w: 3.4rem; --h: 0.36rem; --gap: 0.4rem; flex: none; }
 .example p { font-family: var(--kai); }
 
+/* ---------- 占筮页 ---------- */
+.basics .tablewrap + p { margin-top: 1.4rem; }
+.basics p a, .basics li a { color: var(--zhu); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.spread.cast { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.cast-lines { display: flex; flex-direction: column-reverse; gap: 0.55rem; }
+.cast-line {
+  display: grid; grid-template-columns: 1.1rem 6.2rem 7.4rem; align-items: center; column-gap: 0.8rem;
+  font-family: var(--kai); font-size: 0.9rem; line-height: 1.4; color: var(--ink);
+}
+.cast-line .pos, .cast-line .num { color: var(--ink-soft); white-space: nowrap; }
+.cast-line .stroke { display: block; height: 0.62rem; background: currentColor; }
+.cast-line.yin .stroke { background: linear-gradient(90deg, currentColor 0 41%, transparent 41% 59%, currentColor 59%); }
+.cast-line.empty .stroke { background: none; border: 1px dashed var(--rule); }
+.cast-line.chg, .cast-line.chg .num { color: var(--zhu); }
+.coins { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.6rem; margin-top: 1rem; font-family: var(--kai); line-height: 1.5; }
+.coin {
+  position: relative; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 1.5px solid var(--ink); font-size: 0.8rem; line-height: 1; color: var(--ink);
+}
+.coin.bei { background: var(--ink); color: var(--sheet); }
+.coins > span:last-child { margin-left: 0.4rem; }
+.cast-result > h2 { margin-bottom: 0.2rem; }
+.pair { display: flex; align-items: center; gap: 1.5rem; margin: 1rem 0; }
+.pair a { display: flex; flex-direction: column; align-items: center; color: var(--ink); text-decoration: none; }
+.pair .hex { --w: 3.4rem; --h: 0.36rem; --gap: 0.4rem; }
+.pair b { margin-top: 0.6rem; font-weight: 900; font-size: 1.5rem; line-height: 1.3; }
+.pair a span:last-child { font-family: var(--kai); font-size: 0.8rem; line-height: 1.3; color: var(--ink-soft); }
+.pair .arrow { font-size: 1.5rem; color: var(--zhu); }
+.hex.mark i.on { color: var(--zhu); }
+.example .pair { margin: 0; flex: none; gap: 0.9rem; }
+.example .pair .hex { --w: 2.6rem; --h: 0.28rem; --gap: 0.3rem; }
+.example .pair b { font-size: 1.15rem; }
+a.ov-row { color: inherit; text-decoration: none; }
+.ov-src { display: block; font-family: var(--kai); font-size: 0.85rem; line-height: 1.9; color: var(--huang); }
+.cast-result .ov { margin-top: 1rem; }
+.cast-result .hint { margin-top: 0.8rem; }
+table.tri.rules td { white-space: normal; }
+table.tri.rules td:first-child { font-size: 1rem; font-weight: 600; white-space: nowrap; }
+
 /* ---------- 安装版的口令页 ---------- */
 .lock { max-width: 26rem; display: grid; gap: 1rem; padding: 1rem 0; }
 .lock h1 { font-weight: 900; font-size: 1.8rem; letter-spacing: 0.15em; }
@@ -312,6 +355,11 @@ table.tri .hex { --w: 1.9rem; --h: 0.24rem; --gap: 0.24rem; }
 /* ---------- 窄屏 ---------- */
 @media (max-width: 600px) {
   .brand-sub { display: none; }
+  .top-nav { gap: 0; }
+  .top-nav a { padding: 0.3rem 0.45rem; letter-spacing: 0.15em; }
+  .spread.cast { grid-template-columns: minmax(0, 1fr); }
+  .cast-line { grid-template-columns: 1.1rem minmax(0, 1fr) 7.4rem; }
+  .example { flex-direction: column; align-items: flex-start; }
   .spread { grid-template-columns: auto minmax(0, 1fr); }
   .spread .hex { --w: 4.6rem; --h: 0.5rem; --gap: 0.7rem; }
   .spread .hex.tri { --w: 1.3rem; --h: 0.18rem; --gap: 0.18rem; }
@@ -334,6 +382,7 @@ table.tri .hex { --w: 1.9rem; --h: 0.24rem; --gap: 0.24rem; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .intro .spread .hex i, .intro .hexbtn button { animation: draw 0.5s both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+  .cast-line.new .stroke { animation: draw 0.45s both; }
   @keyframes draw { from { opacity: 0; transform: scaleX(0.6); } }
 }
 
@@ -345,6 +394,7 @@ table.tri .hex { --w: 1.9rem; --h: 0.24rem; --gap: 0.24rem; }
   <nav class="top-nav" aria-label="主导航">
     <a href="#home" data-nav="home">卦卡</a>
     <a href="#basics" data-nav="basics">入门</a>
+    <a href="#cast" data-nav="cast">占筮</a>
   </nav>
 </header>
 <main id="view" tabindex="-1">
@@ -364,7 +414,7 @@ table.tri .hex { --w: 1.9rem; --h: 0.24rem; --gap: 0.24rem; }
 </footer>
 <script>window.YJ_ENCRYPTED = true;</script>
 <script>
-/* 周易六十四卦：卦卡、详情、入门三个视图，按 location.hash 切换（#home / #basics / #gua-3）。
+/* 周易六十四卦：卦卡、详情、入门、占筮四个视图，按 location.hash 切换（#home / #basics / #cast / #gua-3）。
    卦文从 hexagrams.json 读取；学习进度存在 db 的 learned 集合里（一卦一条），连不上时退回本机存储。 */
 'use strict';
 
@@ -405,10 +455,13 @@ const lineLabel = (h, pos) => {
   return pos === 1 || pos === 6 ? POS[pos - 1] + nine : nine + POS[pos - 1];
 };
 // 卦象：cls 可加 tri（八卦小图）；on 为要标红的爻位（1–6），用于“这是第几爻”的小图
-const hexFig = (lines, cls = '', on = 0) => `<span class="hex ${cls}" aria-hidden="true">${lines.split('').map((c, i) => `<i class="${c === '1' ? 'yang' : 'yin'}${i === on - 1 ? ' on' : ''}" style="--i:${i}"></i>`).join('')}</span>`;
+const hexFig = (lines, cls = '', on = 0) => `<span class="hex ${cls}" aria-hidden="true">${lines.split('').map((c, i) => `<i class="${c === '1' ? 'yang' : 'yin'}${[].concat(on).includes(i + 1) ? ' on' : ''}" style="--i:${i}"></i>`).join('')}</span>`;
 const hasText = (h) => Array.isArray(h.sections) && h.sections.length > 0;
 const guaLink = (h) => `<a href="#gua-${h.num}">${esc(h.name)}</a>`;
 const sectionOf = (h, type) => (h.sections || []).find((s) => s.type === type);
+const yaoOf = (h, pos) => (h.sections || []).find((s) => (s.type === 'yao' || s.type === 'yong') && s.pos === pos);
+const stripLabel = (t, label) => String(t || '').replace(new RegExp('^' + label + '[，,：:]\\s*'), '');   // 去掉开头的“初九，”
+const BLANK_FIG = '<span class="hex pos" aria-hidden="true"></span>';
 
 // 大象传竖排：去掉“《象》曰：”，按“象；君子以……”断成两列
 function daxiangCols(h) {
@@ -573,12 +626,12 @@ function secHtml(s, opts = {}) {
 // 一卦总览：卦辞、大象和六条爻辞先列在一起，点任意一条跳到它的详解
 function overviewHtml(h) {
   const S = h.sections;
-  const strip = (t, label) => String(t || '').replace(new RegExp('^' + label + '[，,：:]\\s*'), '');
   const row = (jump, fig, label, orig, trans, cls = '') => `<button type="button" class="ov-row ${cls}" data-jump="${jump}">
       ${fig}<span class="ov-label">${esc(label)}</span>
       <span class="ov-text"><span class="ov-orig">${esc(orig)}</span>${trans ? `<span class="ov-trans">${esc(trans)}</span>` : ''}</span>
     </button>`;
-  const blank = '<span class="hex pos" aria-hidden="true"></span>';
+  const blank = BLANK_FIG;
+  const strip = stripLabel;
   const rows = [];
   const gc = sectionOf(h, 'guaci');
   const dx = sectionOf(h, 'daxiang');
@@ -586,7 +639,7 @@ function overviewHtml(h) {
   if (dx) rows.push(row('sec-daxiang', blank, '大象', dx.text.replace(/^《象》曰[：:]\s*/, ''), String(dx.trans || '').replace(/^《象传》说[：:]\s*/, '')));
   let first = true;
   for (let pos = 1; pos <= 7; pos++) {
-    const yao = S.find((s) => (s.type === 'yao' || s.type === 'yong') && s.pos === pos);
+    const yao = yaoOf(h, pos);
     if (!yao) continue;
     const label = pos <= 6 ? lineLabel(h, pos) : yao.label;
     rows.push(row(`yao-${pos}`, pos <= 6 ? hexFig(linesOf(h), 'pos', pos) : blank, label, strip(yao.text, label), strip(yao.trans, label), first ? 'sep' : ''));
@@ -596,6 +649,10 @@ function overviewHtml(h) {
     <p class="hint">先把卦辞和六爻通读一遍，再点任意一条看它的注释和说明。六爻自下而上：初、二、三、四、五、上。</p>
     <div class="ov">${rows.join('')}</div></section>`;
 }
+
+// 校记：照书录入、但疑是原书排印之误的地方
+const errataHtml = (h) => (h.errata && h.errata.length
+  ? `<aside class="errata"><h3>校记</h3><p>下面${h.errata.length > 1 ? '几' : '一'}处照书录入，疑是原书排印之误：</p><ul>${h.errata.map((e) => `<li>${esc(e)}</li>`).join('')}</ul></aside>` : '');
 
 function structHtml(h) {
   const ls = linesOf(h);
@@ -674,7 +731,7 @@ function renderGua(h) {
     }
 
     if (h.summary) {
-      groups.push(`<section class="group" id="g-summary"><h2>总论</h2><div class="summary">${paras(h.summary)}</div></section>`);
+      groups.push(`<section class="group" id="g-summary"><h2>总论</h2><div class="summary">${paras(h.summary)}</div>${errataHtml(h)}</section>`);
       jump.push(['g-summary', '总论']);
     }
     groups.push(structHtml(h));
@@ -702,7 +759,7 @@ function renderBasics() {
       <p class="src">这一页是为读卦卡准备的最少知识，按通行易例整理，不是《周易译注》的原文。书末附录《读易要例》录入后会补充在这里。</p></header>
 
     <section><h2>阴阳两爻</h2>
-      <p>一条完整的横线是阳爻，中间断开的是阴爻。阳爻在爻辞里称“九”，阴爻称“六”。</p></section>
+      <p>一条完整的横线是阳爻，中间断开的是阴爻。阳爻在爻辞里称“九”，阴爻称“六”。为什么是九和六，见<a href="#cast">占筮</a>页。</p></section>
 
     <section><h2>八卦</h2>
       <p>三条爻叠成一个八卦。每个八卦有一个基本的象和一种性情，六十四卦的卦名和卦义大多从这两样推出来。</p>
@@ -718,7 +775,8 @@ function renderBasics() {
         <li><b>得中</b>：二爻在下卦正中，五爻在上卦正中。居中的爻通常评价较好，五爻又称尊位。</li>
         <li><b>相应</b>：初与四、二与五、三与上两两对应。一阴一阳叫有应，同为阴或同为阳叫无应。</li>
       </ul>
-      <p>每条爻辞旁边的小字就是这三件事的结果，对照着读，能看出爻辞的吉凶从哪里来。</p></section>
+      <p>每条爻辞旁边的小字就是这三件事的结果，对照着读，能看出爻辞的吉凶从哪里来。</p>
+      <p>三件事有轻重：当位通常更顺，但只是加分项；得中比当位要紧；这一爻处在全卦的哪个阶段又比两者都要紧。例子见<a href="#cast">占筮</a>页“看一爻的顺序”。</p></section>
 
     <section><h2>一卦里有哪些文字</h2>
       <ul>
@@ -738,6 +796,154 @@ function renderBasics() {
   </div>`;
 }
 
+/* ---------- 占筮页：规则 + 掷铜钱起卦 ---------- */
+let cast = [];            // 已掷出的爻，自下而上；每项 { coins: [3, 2, 2], n: 7 }
+let pendingJump = null;   // 换页之后要滚到的位置（从占得的辞跳到那一爻的详解）
+const NUM_CN = { 2: '二', 3: '三', 6: '六', 7: '七', 8: '八', 9: '九' };
+const NUM_NAME = { 6: '老阴', 7: '少阳', 8: '少阴', 9: '老阳' };
+const isChanging = (n) => n === 6 || n === 9;
+
+function toss() {
+  const coins = Array.from(crypto.getRandomValues(new Uint8Array(3)), (b) => (b & 1 ? 3 : 2));   // 背记三，字记二
+  return { coins, n: coins[0] + coins[1] + coins[2] };
+}
+
+// 朱熹《易学启蒙》的变占规则：该看哪几条辞，主要的一条排在前面
+function readings(ben, zhi, changing) {
+  const still = [1, 2, 3, 4, 5, 6].filter((p) => !changing.includes(p));
+  const gua = (h) => ({ h, type: 'guaci' });
+  const yao = (h, pos) => ({ h, type: 'yao', pos });
+  switch (changing.length) {
+    case 0: return { rule: '六爻都不变，看本卦的卦辞。', items: [gua(ben)] };
+    case 1: return { rule: '一爻变，看本卦这一条变爻的爻辞。', items: [yao(ben, changing[0])] };
+    case 2: return { rule: '两爻变，看本卦两条变爻的爻辞，以上面一条为主。', items: [yao(ben, changing[1]), yao(ben, changing[0])] };
+    case 3: return { rule: '三爻变，本卦和之卦的卦辞都看。', items: [gua(ben), gua(zhi)] };
+    case 4: return { rule: '四爻变，看之卦里两条不变爻的爻辞，以下面一条为主。', items: [yao(zhi, still[0]), yao(zhi, still[1])] };
+    case 5: return { rule: '五爻变，看之卦里那一条不变爻的爻辞。', items: [yao(zhi, still[0])] };
+    default:
+      if (ben.num <= 2) return { rule: `六爻全变，${ben.name}卦看“${ben.num === 1 ? '用九' : '用六'}”。`, items: [{ h: ben, type: 'yong', pos: 7 }] };
+      return { rule: '六爻全变，看之卦的卦辞。', items: [gua(zhi)] };
+  }
+}
+
+function readingRow(it, role, main) {
+  const { h } = it;
+  const label = it.type === 'guaci' ? '卦辞' : it.type === 'yong' ? (h.num === 1 ? '用九' : '用六') : lineLabel(h, it.pos);
+  const sec = it.type === 'guaci' ? sectionOf(h, 'guaci') : yaoOf(h, it.pos);
+  return `<a class="ov-row" href="#gua-${h.num}" data-goto="${it.type === 'guaci' ? 'sec-guaci' : 'yao-' + it.pos}">
+      ${it.type === 'yao' ? hexFig(linesOf(h), 'pos', it.pos) : BLANK_FIG}<span class="ov-label">${label}</span>
+      <span class="ov-text"><span class="ov-src">${role}《${esc(h.name)}》${main ? ' · 以这条为主' : ''}</span>
+        ${sec ? `<span class="ov-orig">${esc(stripLabel(sec.text, label))}</span><span class="ov-trans">${esc(stripLabel(sec.trans, label))}</span>`
+          : '<span class="ov-trans">这一卦的卦文还没录入，录入后会直接显示在这里。</span>'}</span>
+    </a>`;
+}
+
+const pairFig = (ben, zhi, changing) => `<div class="pair">
+    <a href="#gua-${ben.num}">${hexFig(linesOf(ben), 'mark', changing)}<b>${esc(ben.name)}</b><span>本卦</span></a>
+    ${zhi.num === ben.num ? '' : `<span class="arrow" aria-hidden="true">→</span><a href="#gua-${zhi.num}">${hexFig(linesOf(zhi))}<b>${esc(zhi.name)}</b><span>之卦</span></a>`}
+  </div>`;
+
+function renderCast() {
+  const done = cast.length === 6;
+  const last = cast[cast.length - 1];
+  const rows = POS.map((name, i) => {
+    const c = cast[i];
+    if (!c) return `<div class="cast-line empty"><span class="pos">${name}</span><span class="stroke"></span><span class="num"></span></div>`;
+    return `<div class="cast-line ${c.n % 2 ? 'yang' : 'yin'}${isChanging(c.n) ? ' chg' : ''}${c === last ? ' new' : ''}">
+        <span class="pos">${name}</span><span class="stroke"></span><span class="num">${NUM_CN[c.n]} · ${NUM_NAME[c.n]}${isChanging(c.n) ? ' · 变' : ''}</span></div>`;
+  }).join('');
+  const coins = last ? `<div class="coins" aria-live="polite">
+      ${last.coins.map((v) => `<span class="coin ${v === 3 ? 'bei' : 'zi'}">${v === 3 ? '背' : '字'}</span>`).join('')}
+      <span>${last.coins.map((v) => NUM_CN[v]).join(' + ')} = ${NUM_CN[last.n]}，${NUM_NAME[last.n]}${isChanging(last.n) ? '，要变' : '，不变'}</span></div>` : '';
+
+  let result = '';
+  if (done) {
+    const nums = cast.map((c) => c.n);
+    const benLines = nums.map((n) => (n % 2 ? '1' : '0')).join('');
+    const changing = nums.map((n, i) => (isChanging(n) ? i + 1 : 0)).filter(Boolean);
+    const ben = byLines.get(benLines);
+    const zhi = byLines.get(flip(benLines, changing.map((p) => p - 1)));
+    const rd = readings(ben, zhi, changing);
+    result = `<section class="cast-result" id="cast-result"><h2>占得${changing.length ? `《${esc(ben.name)}》之《${esc(zhi.name)}》` : `《${esc(ben.name)}》，没有变爻`}</h2>
+      ${pairFig(ben, zhi, changing)}
+      <p>${changing.length ? `变爻：${changing.map((p) => lineLabel(ben, p)).join('、')}。` : ''}${rd.rule}</p>
+      <div class="ov">${rd.items.map((it, i) => readingRow(it, it.h === ben ? '本卦' : '之卦', rd.items.length > 1 && i === 0 && changing.length !== 3)).join('')}</div>
+      <p class="hint">点任意一条，跳到那一卦的详解。看哪条辞用的是朱熹《易学启蒙》的规则，下面有全表。</p></section>`;
+  }
+
+  const tri = (rows2) => rows2.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('');
+  const zhun = HEX[2];
+  const bi = HEX[7];
+  $view.innerHTML = `<div class="basics">
+    <header><h1>占筮：起卦与看卦</h1>
+      <p class="src">按《系辞》的筮法和朱熹《易学启蒙》的变占规则整理，不是《周易译注》的原文。</p></header>
+
+    <section class="spread cast">
+      <div class="cast-lines" role="img" aria-label="已掷出 ${cast.length} 爻">${rows}</div>
+      <div class="spread-main">
+        <div class="kicker">掷铜钱起卦</div>
+        <p class="mean">心里想好一件拿不定的事。三枚铜钱一起掷，背面记三，有字的一面记二，三枚相加得一爻；掷六次，从初爻往上。</p>
+        ${coins}
+        <div class="actions">${done
+          ? '<button type="button" class="btn ghost" data-recast>重新起卦</button>'
+          : `<button type="button" class="btn" data-toss>掷第${cnNum(cast.length + 1)}次 · ${POS[cast.length]}爻</button>${cast.length ? '<button type="button" class="btn ghost" data-recast>重来</button>' : ''}`}</div>
+      </div>
+    </section>
+    ${result}
+
+    <section><h2>学的时候看全卦，占的时候只看变爻</h2>
+      <p>每天读一卦，六条爻辞都要读。占卜不一样：占出一卦之后，一般只看其中一两条。看哪一条，由“变爻”决定。</p></section>
+
+    <section><h2>九和六</h2>
+      <p>爻的名字是两个字：一个说位置（初、二、三、四、五、上），一个说阴阳，九是阳爻，六是阴爻。“初九”就是最下面一爻、阳爻；“六二”是第二爻、阴爻。</p>
+      <p>这两个数来自起卦。每算一爻，会得到六、七、八、九四个数之一：</p>
+      <div class="tablewrap"><table class="tri"><thead><tr><th>数</th><th>名称</th><th>阴阳</th><th>变不变</th></tr></thead><tbody>${tri([
+        ['九', '老阳', '阳', '变，阳极转阴'], ['七', '少阳', '阳', '不变'], ['八', '少阴', '阴', '不变'], ['六', '老阴', '阴', '变，阴极转阳'],
+      ])}</tbody></table></div>
+      <p>《周易》占的是“变”，所以拿会变的两个数当代称：阳爻叫九，阴爻叫六。</p></section>
+
+    <section><h2>这四个数怎么来</h2>
+      <ul>
+        <li><b>蓍草法</b>：《系辞上》说“大衍之数五十，其用四十有九”。四十九根蓍草，随手分成两堆，取出一根，两堆各按四根一组地数，把余数拿走，这叫一“变”。三变之后剩下的一定是三十六、三十二、二十八或二十四根，除以四就是九、八、七、六，得一爻。六爻共十八变。</li>
+        <li><b>铜钱法</b>：后世的简化，就是上面那个小工具的做法。哪一面记三，各家说法不一，定下一种不改就行。</li>
+      </ul>
+      <p>两种方法出变爻的机会不一样：铜钱法老阳、老阴各占八分之一；蓍草法老阳是十六分之三，老阴只有十六分之一。</p></section>
+
+    <section><h2>本卦、变爻、之卦</h2>
+      <ul>
+        <li><b>本卦</b>：按占出来的阴阳直接画出的卦，代表现在的处境。</li>
+        <li><b>变爻</b>：数是九或六的那几爻。</li>
+        <li><b>之卦</b>：把变爻的阴阳翻过来得到的新卦，代表事情往哪里发展。“之”是“去往”的意思。</li>
+      </ul>
+      <div class="example">${pairFig(zhun, bi, [1])}<p>《左传·闵公元年》：毕万要去晋国做官，占得“屯之比”。六个数自下而上是九、八、八、八、七、八，本卦是屯；只有初爻是九，由阳变阴，屯就成了比。照下面的规则，一条变爻就看屯卦初九：“磐桓，利居贞，利建侯。”当时占的人断为吉，说这是“公侯之卦”。</p></div></section>
+
+    <section><h2>占到之后看哪条辞</h2>
+      <div class="tablewrap"><table class="tri rules"><thead><tr><th>变爻</th><th>看什么</th></tr></thead><tbody>${tri([
+        ['没有', '本卦的卦辞'], ['一条', '本卦那一条变爻的爻辞'], ['两条', '本卦两条变爻的爻辞，以上面一条为主'], ['三条', '本卦和之卦的卦辞'],
+        ['四条', '之卦里两条不变爻的爻辞，以下面一条为主'], ['五条', '之卦里那一条不变爻的爻辞'], ['六条', '乾看“用九”，坤看“用六”，其余看之卦的卦辞'],
+      ])}</tbody></table></div>
+      <p>最常见的是前两种。变爻越多，局面变动越大，重心越往之卦那边移。占卜时不会六条爻辞全看。</p>
+      <p class="src">这是宋代朱熹整理的规则，《左传》《国语》里的古占例并不完全照此。后来的六爻（纳甲）法不看爻辞，改用五行、六亲、世应来断，就是每卦“卦象结构”里八宫、世应那一栏通向的路子。</p></section>
+
+    <section><h2>看一爻的顺序</h2>
+      <ol>
+        <li><b>先看处在哪个阶段。</b>卦辞讲整个处境，爻辞讲你在其中的位置。初爻往往太早，上爻往往到头：乾初九当位，却是“潜龙勿用”；屯上六当位，却是“泣血涟如”。</li>
+        <li><b>再看是否得中。</b>二爻、五爻居中，比当位更要紧：乾九二不当位，仍是“见龙在田，利见大人”；坤六五不当位，仍是“黄裳，元吉”。</li>
+        <li><b>然后才看当位和相应。</b>当位通常更顺，但只是加分项，不是定论。又中又当位最好，比如乾九五“飞龙在天”。</li>
+      </ol>
+      <p>《系辞下》有一句经验总结：“二多誉，四多惧，三多凶，五多功。”</p></section>
+
+    <section><h2>断语的轻重</h2>
+      <p>《系辞上》：“吉凶者，言乎其失得也；悔吝者，言乎其小疵也；无咎者，善补过也。”按朱熹的讲法，悔是由凶趋吉，吝是由吉向凶。</p></section>
+
+    <section><h2>占的规矩</h2>
+      <ul>
+        <li><b>不疑不占。</b>《左传》说“卜以决疑，不疑何卜”，有拿不定的事才占。</li>
+        <li><b>一事一占。</b>蒙卦卦辞说“初筮告，再三渎，渎则不告”：第一次问就告诉你，反复再问是亵渎，不告。</li>
+      </ul></section>
+  </div>`;
+}
+
 /* ---------- 路由 ---------- */
 function route(resetScroll = true) {
   const name = (location.hash || '#home').slice(1);
@@ -745,18 +951,23 @@ function route(resetScroll = true) {
   const h = m ? HEX[Number(m[1]) - 1] : null;
   const y = window.scrollY;
   $view.classList.toggle('intro', resetScroll);   // 只在换页时播放画卦动画，标记进度时不重播
-  if (h) renderGua(h); else if (name === 'basics') renderBasics(); else renderHome();
-  const nav = h || name !== 'basics' ? 'home' : 'basics';
+  if (h) renderGua(h); else if (name === 'basics') renderBasics(); else if (name === 'cast') renderCast(); else renderHome();
+  const nav = !h && (name === 'basics' || name === 'cast') ? name : 'home';
   document.querySelectorAll('[data-nav]').forEach((a) => {
     if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   document.title = h ? `${h.name}卦 · 周易六十四卦` : '周易六十四卦';
   window.scrollTo(0, resetScroll ? 0 : y);
+  if (resetScroll && pendingJump) document.getElementById(pendingJump)?.scrollIntoView({ block: 'start' });
+  pendingJump = null;
 }
 
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-filter],[data-jump],[data-learn]');
+  const t = e.target.closest('[data-filter],[data-jump],[data-learn],[data-toss],[data-recast],[data-goto]');
   if (!t) return;
+  if (t.dataset.goto) { pendingJump = t.dataset.goto; return; }          // 链接照常换页，换页后再滚到这一条
+  if ('toss' in t.dataset) { if (cast.length < 6) cast.push(toss()); route(false); if (cast.length === 6) document.getElementById('cast-result')?.scrollIntoView({ block: 'nearest' }); return; }
+  if ('recast' in t.dataset) { cast = []; route(false); return; }
   if (t.dataset.filter) { filter = t.dataset.filter; route(false); }
   else if (t.dataset.jump) { document.getElementById(t.dataset.jump)?.scrollIntoView({ block: 'start' }); }
   else if (t.dataset.learn) { toggleLearned(Number(t.dataset.learn)); }
