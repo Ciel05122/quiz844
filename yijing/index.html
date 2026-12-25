@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周易六十四卦</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f2ead8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="周易">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face { font-family: "Noto Serif SC"; font-weight: 400 900; font-display: swap; src: url("fonts/song.1552d7f342.woff2") format("woff2"); }
+@font-face { font-family: "LXGW WenKai"; font-weight: 400; font-display: swap; src: url("fonts/kai.932dd72762.woff2") format("woff2"); }
+/* 版式：一页古籍。单栏居中，文武边框的卷首（卦象 + 大字卦名 + 竖排大象），其后依次是总览、详解、总论。
+   配色取《坤·文言》“天玄而地黄”：浅色是地黄的纸，深色是天玄的夜；朱砂只用在印章、爻位和标签上。
+   经传原文用粗宋体大字，译文和注用楷体，像正文旁的批注。 */
+:root {
+  --paper: #f2ead8;         /* 纸 */
+  --sheet: #f8f2e3;         /* 笺：卡片、引文的底 */
+  --ink: #1e1814;           /* 玄 */
+  --ink-soft: #5f5246;      /* 淡墨 */
+  --rule: #cdbf9f;          /* 栏线 */
+  --zhu: #a62b1f;           /* 朱砂 */
+  --on-zhu: #fbf3e2;
+  --huang: #8a5f14;         /* 赭黄 */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .15 .3 0 0 0 -.07'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+  --song: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", "SimSun", serif;
+  --kai: "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "Noto Serif SC", serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14110e;
+    --sheet: #1d1814;
+    --ink: #ebe1cb;
+    --ink-soft: #a99c86;
+    --rule: #3d3329;
+    --zhu: #e0604a;
+    --on-zhu: #1a120e;
+    --huang: #d4a955;
+    --grain: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #14110e;
+  --sheet: #1d1814;
+  --ink: #ebe1cb;
+  --ink-soft: #a99c86;
+  --rule: #3d3329;
+  --zhu: #e0604a;
+  --on-zhu: #1a120e;
+  --huang: #d4a955;
+  --grain: none;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { font-size: clamp(17px, 0.9vw + 13.5px, 21px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper) var(--grain);
+  color: var(--ink);
+  font-family: var(--song);
+  font-weight: 400;
+  line-height: 2;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--zhu); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--zhu); outline-offset: 3px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* ---------- 页眉 ---------- */
+.top, main, .foot { width: min(100% - 2 * clamp(16px, 4vw, 40px), 62rem); margin-inline: auto; }
+.top {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.4rem 0 1rem; border-bottom: 3px solid var(--ink);
+}
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; border-bottom: 1px solid var(--ink); }
+.brand { display: flex; align-items: center; gap: 0.7rem; color: var(--ink); text-decoration: none; }
+.brand .seal {
+  display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 3px;
+  background: var(--zhu); color: var(--on-zhu); font-weight: 900; font-size: 1.25rem; line-height: 1;
+}
+.brand-name { font-weight: 900; font-size: 1.5rem; letter-spacing: 0.28em; line-height: 1; }
+.brand-sub { font-family: var(--kai); font-size: 0.9rem; color: var(--ink-soft); letter-spacing: 0.3em; line-height: 1; }
+.top-nav { display: flex; gap: 0.4rem; }
+.top-nav a {
+  padding: 0.3rem 0.8rem; color: var(--ink-soft); text-decoration: none; letter-spacing: 0.25em; font-size: 1rem;
+}
+.top-nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.top-nav a[aria-current="page"]::before {
+  content: ""; display: inline-block; width: 0.42em; height: 0.42em; margin-right: 0.55em;
+  background: var(--zhu); transform: rotate(45deg) translateY(-0.12em);
+}
+main { padding: 2.6rem 0 3rem; outline: none; }
+.loading { font-family: var(--kai); color: var(--ink-soft); }
+.foot {
+  padding: 1.2rem 0 2.6rem; border-top: 1px solid var(--rule);
+  font-family: var(--kai); font-size: 0.8rem; line-height: 1.8; color: var(--ink-soft);
+}
+.sync-note { margin-top: 0.4rem; color: var(--zhu); }
+
+/* ---------- 卦象 ---------- */
+.hex { display: flex; flex-direction: column-reverse; gap: var(--gap, 0.26rem); width: var(--w, 2.6rem); color: var(--ink); }
+.hex i { display: block; height: var(--h, 0.3rem); background: currentColor; }
+.hex i.yin, .hexbtn button.yin i { background: linear-gradient(90deg, currentColor 0 41%, transparent 41% 59%, currentColor 59%); }
+.hex.pos { --w: 1.25rem; --h: 2px; --gap: 3px; color: var(--rule); flex: none; }
+.hex.pos i.on { color: var(--zhu); height: 3px; }
+.hex.tri { --w: 1.5rem; --h: 0.2rem; --gap: 0.2rem; display: inline-flex; vertical-align: middle; margin: 0 0.5em 0.15em 0; }
+
+/* ---------- 卷首（首页今日一卦、详情页开头共用） ---------- */
+.spread {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
+  gap: clamp(1.2rem, 4vw, 2.8rem);
+  padding: clamp(1.4rem, 4vw, 2.6rem) clamp(1.3rem, 4.5vw, 3rem);
+  border: 3px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -9px;
+  background: var(--sheet);
+}
+.spread .hex { --w: 6.2rem; --h: 0.62rem; --gap: 0.88rem; }
+.spread .hex.tri { --w: 1.5rem; --h: 0.2rem; --gap: 0.2rem; }
+.hexbtn { display: flex; flex-direction: column-reverse; width: 6.2rem; flex: none; }
+.hexbtn button { display: block; width: 100%; height: 1.5rem; padding: 0.44rem 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.hexbtn button i { display: block; height: 100%; background: currentColor; }
+@media (hover: hover) { .hexbtn button:hover { color: var(--zhu); } }
+.spread-main { min-width: 0; }
+.kicker { font-family: var(--kai); font-size: 0.9rem; letter-spacing: 0.35em; color: var(--zhu); line-height: 1.6; }
+.spread h1, .spread .name {
+  display: block; font-weight: 900; font-size: clamp(3.6rem, 13vw, 6rem); line-height: 1.15; letter-spacing: 0.06em;
+}
+.spread .py { font-family: var(--kai); font-size: 1.05rem; letter-spacing: 0.1em; color: var(--ink-soft); line-height: 1.6; }
+.spread .mean { margin-top: 0.5rem; font-family: var(--kai); font-size: 1.1rem; line-height: 1.7; }
+.spread .mean b { font-family: var(--song); font-weight: 600; color: var(--zhu); }
+.spread .ci { margin-top: 0.7rem; font-weight: 600; font-size: 1.3rem; line-height: 1.8; letter-spacing: 0.06em; }
+.trigrams { margin-top: 0.7rem; font-family: var(--kai); font-size: 0.95rem; line-height: 1.9; color: var(--ink-soft); }
+.trigrams b { font-family: var(--song); font-weight: 600; color: var(--ink); }
+.spread .actions { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.vert {
+  -webkit-writing-mode: vertical-rl; writing-mode: vertical-rl;
+  max-height: 11em; padding-left: clamp(1rem, 3vw, 2rem); border-left: 1px solid var(--rule);
+  font-family: var(--kai); font-size: 1.32rem; line-height: 2.1; letter-spacing: 0.2em;
+}
+.vert span { display: block; }
+.hint { font-family: var(--kai); font-size: 0.85rem; color: var(--ink-soft); line-height: 1.7; }
+.spread + .hint { margin-top: 0.8rem; }
+
+.btn {
+  display: inline-block; padding: 0.55em 1.3em 0.55em 1.6em; border: 1.5px solid var(--zhu); border-radius: 2px;
+  background: var(--zhu); color: var(--on-zhu); font-weight: 600; font-size: 1rem; letter-spacing: 0.3em; line-height: 1.6;
+  text-decoration: none; cursor: pointer;
+}
+.btn.done, .btn.ghost { background: transparent; color: var(--zhu); }
+
+/* ---------- 首页 ---------- */
+.ticks { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 3px; margin-top: 1.6rem; }
+.ticks i { height: 0.5rem; background: var(--rule); }
+.ticks i.ready { background: var(--ink-soft); }
+.ticks i.done { background: var(--zhu); }
+.bar { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1.5rem; margin: 0.8rem 0 1.4rem; }
+.progress { font-family: var(--kai); font-size: 0.9rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.progress b { font-family: var(--song); font-weight: 600; color: var(--zhu); }
+.filters { display: flex; flex-wrap: wrap; gap: 0.2rem 1.3rem; }
+.filters button {
+  padding: 0.35rem 0.1rem; border: 0; border-bottom: 2px solid transparent; background: none;
+  color: var(--ink-soft); letter-spacing: 0.2em; font-size: 0.95rem; cursor: pointer;
+}
+.filters button[aria-pressed="true"] { color: var(--ink); font-weight: 600; border-bottom-color: var(--zhu); }
+
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+.card {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  padding: 2.2rem 0.3rem 1.1rem; min-width: 0;
+  background: var(--sheet); border: 1px solid var(--rule);
+  color: var(--ink); text-decoration: none; text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.card .no {
+  position: absolute; top: 0.5rem; left: 0.6rem;
+  font-family: var(--kai); font-size: 0.7rem; line-height: 1.5; color: var(--ink-soft);
+}
+.card .name { margin-top: 0.8rem; font-weight: 900; font-size: 1.9rem; line-height: 1.25; letter-spacing: 0.04em; }
+.card .py { font-family: var(--kai); font-size: 0.78rem; line-height: 1.5; letter-spacing: 0.04em; color: var(--ink-soft); }
+.card .sub { margin-top: 0.35rem; font-family: var(--kai); font-size: 0.82rem; line-height: 1.5; color: var(--ink-soft); }
+.card .mean { font-family: var(--kai); font-size: 0.82rem; line-height: 1.5; color: var(--huang); }
+.card.pending { background: transparent; }
+.card.pending .hex, .card.pending .name { color: var(--ink-soft); opacity: 0.75; }
+.card.pending .mean { color: var(--ink-soft); opacity: 0.7; }
+.card .stamp {
+  position: absolute; top: 0.45rem; right: 0.45rem; padding: 0 0.3em; border: 1.5px solid var(--zhu); border-radius: 2px;
+  transform: rotate(-4deg); color: var(--zhu); font-weight: 900; font-size: 0.6rem; line-height: 1.55; letter-spacing: 0.06em;
+}
+@media (hover: hover) { .card:hover { border-color: var(--ink); } }
+.card:active { border-color: var(--zhu); }
+.empty { font-family: var(--kai); color: var(--ink-soft); padding: 1.5rem 0; }
+@media (min-width: 520px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.8rem; } }
+@media (min-width: 700px) { .ticks { grid-template-columns: repeat(64, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0.6rem; } }
+
+/* ---------- 详情页 ---------- */
+.gua, .basics { max-width: 41rem; margin-inline: auto; }
+.jump {
+  position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 0 1.4rem;
+  margin: 1.4rem 0 0; padding: 0.35rem 0; background: var(--paper) var(--grain); border-bottom: 1px solid var(--rule); line-height: 1.7;
+}
+.jump button, .jump a {
+  padding: 0.3rem 0.1rem; border: 0; background: none; color: var(--ink-soft);
+  letter-spacing: 0.22em; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+}
+.jump a { color: var(--zhu); }
+@media (hover: hover) { .jump button:hover { color: var(--zhu); } }
+.group { scroll-margin-top: 4rem; }
+.group > h2 {
+  display: flex; align-items: center; gap: 0.9rem; margin: 3.4rem 0 1.2rem;
+  font-weight: 900; font-size: 1.15rem; letter-spacing: 0.5em; line-height: 1.5;
+}
+.group > h2::before { content: ""; width: 0.6em; height: 0.6em; background: var(--zhu); flex: none; }
+.group > h2::after { content: ""; flex: 1; border-bottom: 1px solid var(--rule); }
+.group > .hint { margin: -0.6rem 0 1rem; }
+
+/* 一卦总览 */
+.ov { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.ov-row {
+  display: grid; grid-template-columns: 1.25rem 3.3rem minmax(0, 1fr); column-gap: 0.9rem; align-items: start;
+  width: 100%; padding: 1rem 0.2rem; border: 0; border-top: 1px dotted var(--rule); background: none;
+  text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.ov-row:first-child { border-top: 0; }
+.ov-row.sep { border-top: 1px solid var(--ink); }
+.ov-row .hex.pos { margin-top: 0.75rem; }
+.ov-label { font-weight: 900; font-size: 1rem; letter-spacing: 0.12em; color: var(--zhu); line-height: 2.1; white-space: nowrap; }
+.ov-orig { display: block; font-weight: 600; font-size: 1.28rem; line-height: 1.75; letter-spacing: 0.05em; }
+.ov-trans { display: block; margin-top: 0.25rem; font-family: var(--kai); font-size: 1rem; line-height: 1.85; color: var(--ink-soft); }
+@media (hover: hover) { .ov-row:hover .ov-orig { color: var(--zhu); } }
+
+/* 逐条详解 */
+.sec { padding: 1.9rem 0 2.1rem; border-top: 1px solid var(--rule); scroll-margin-top: 2.9rem; }
+.sec:first-of-type { border-top: 0; padding-top: 0.4rem; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.9rem; margin-bottom: 0.5rem; }
+.sec-head h3 { font-weight: 900; font-size: 1.05rem; letter-spacing: 0.25em; color: var(--zhu); line-height: 1.6; }
+.sec-head .tags { font-family: var(--kai); font-size: 0.85rem; color: var(--ink-soft); line-height: 1.6; }
+.orig { font-weight: 600; font-size: 1.5rem; line-height: 1.95; letter-spacing: 0.06em; }
+.trans { margin-top: 0.9rem; font-family: var(--kai); font-size: 1.1rem; line-height: 2.05; }
+.trans::before, .comment > span, .sub-label {
+  display: inline-block; padding: 0 0.45em; border: 1px solid currentColor; border-radius: 2px;
+  font-family: var(--song); font-weight: 600; font-size: 0.72rem; line-height: 1.7; letter-spacing: 0.1em;
+}
+.trans::before { content: "译"; margin-right: 0.7em; color: var(--huang); vertical-align: 0.2em; }
+.notes { margin-top: 0.9rem; }
+.notes summary { font-family: var(--kai); font-size: 0.92rem; color: var(--huang); letter-spacing: 0.1em; cursor: pointer; }
+.notes dl { margin: 0.5rem 0 0; display: grid; gap: 0.45rem; }
+.notes dt { display: inline; font-weight: 600; font-size: 0.98rem; }
+.notes dd { display: inline; margin: 0; font-family: var(--kai); font-size: 0.98rem; line-height: 1.9; color: var(--ink-soft); }
+.notes dd::before { content: "　"; }
+.comment { margin-top: 1.3rem; padding-left: 1.1rem; border-left: 2px solid var(--huang); font-size: 0.98rem; line-height: 2.05; }
+.comment > span { color: var(--zhu); margin-bottom: 0.3rem; }
+.comment p + p { margin-top: 0.6rem; }
+.subsec { margin-top: 1.6rem; padding: 1.1rem 1.3rem 1.3rem; background: var(--sheet); border: 1px solid var(--rule); }
+.subsec .sub-label { color: var(--ink-soft); margin-bottom: 0.4rem; }
+.subsec .orig { font-size: 1.28rem; }
+.summary p { text-indent: 2em; line-height: 2.1; }
+.summary p + p { margin-top: 0.8rem; }
+
+.struct { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.struct dt, .struct dd { margin: 0; padding: 0.7rem 0; border-top: 1px dotted var(--rule); line-height: 1.9; }
+.struct dt:first-of-type, .struct dt:first-of-type + dd { border-top: 0; }
+.struct dt { padding-right: 1.6rem; font-family: var(--kai); color: var(--ink-soft); white-space: nowrap; }
+.struct .hint { margin-left: 0.6em; }
+.end-actions { margin-top: 2.6rem; display: flex; justify-content: center; }
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.4rem; padding-top: 1rem; border-top: 1px solid var(--rule); letter-spacing: 0.12em; }
+.pager a { text-decoration: none; }
+.pending-box { margin-top: 2rem; padding: 1.2rem 1.4rem; border: 1px dashed var(--rule); font-family: var(--kai); color: var(--ink-soft); }
+
+/* ---------- 入门页 ---------- */
+.basics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+.basics h1 { margin-bottom: 0.7rem; font-weight: 900; font-size: 2.1rem; letter-spacing: 0.12em; line-height: 1.5; }
+.basics h2 { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.6rem; font-weight: 900; font-size: 1.2rem; letter-spacing: 0.2em; }
+.basics h2::before { content: ""; width: 0.55em; height: 0.55em; background: var(--zhu); flex: none; }
+.basics p + p { margin-top: 0.6rem; }
+.basics ul, .basics ol { margin: 0.5rem 0 0; padding-left: 1.5em; }
+.basics li + li { margin-top: 0.4rem; }
+.basics b { font-weight: 600; }
+.basics .src { font-family: var(--kai); font-size: 0.9rem; color: var(--ink-soft); }
+.tablewrap { overflow-x: auto; margin-top: 1rem; }
+table.tri { border-collapse: collapse; width: 100%; min-width: 22rem; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+table.tri th, table.tri td { padding: 0.55rem 0.7rem; border-top: 1px dotted var(--rule); text-align: left; white-space: nowrap; }
+table.tri thead th { border-top: 0; font-family: var(--kai); font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); letter-spacing: 0.2em; }
+table.tri td:first-child { font-weight: 900; font-size: 1.3rem; }
+table.tri .hex { --w: 1.9rem; --h: 0.24rem; --gap: 0.24rem; }
+.example { display: flex; gap: 1.3rem; align-items: center; margin-top: 0.8rem; padding: 1rem 1.3rem; background: var(--sheet); border: 1px solid var(--rule); }
+.example .hex { --w: 3.4rem; --h: 0.36rem; --gap: 0.4rem; flex: none; }
+.example p { font-family: var(--kai); }
+
+/* ---------- 安装版的口令页 ---------- */
+.lock { max-width: 26rem; display: grid; gap: 1rem; padding: 1rem 0; }
+.lock h1 { font-weight: 900; font-size: 1.8rem; letter-spacing: 0.15em; }
+.lock p { font-family: var(--kai); color: var(--ink-soft); }
+.lock form { display: flex; flex-wrap: wrap; gap: 0.7rem; align-items: center; }
+.lock label { font-family: var(--kai); color: var(--ink-soft); }
+.lock input {
+  flex: 1 1 12em; min-width: 0; padding: 0.5em 0.7em; font: inherit; color: var(--ink);
+  background: var(--sheet); border: 1px solid var(--rule); border-radius: 2px;
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 600px) {
+  .brand-sub { display: none; }
+  .spread { grid-template-columns: auto minmax(0, 1fr); }
+  .spread .hex { --w: 4.6rem; --h: 0.5rem; --gap: 0.7rem; }
+  .spread .hex.tri { --w: 1.3rem; --h: 0.18rem; --gap: 0.18rem; }
+  .hexbtn { width: 4.6rem; }
+  .hexbtn button { height: 1.4rem; padding: 0.42rem 0; }
+  .vert {
+    grid-column: 1 / -1; -webkit-writing-mode: horizontal-tb; writing-mode: horizontal-tb; max-height: none;
+    padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--rule); font-size: 1.15rem; letter-spacing: 0.1em;
+  }
+  .vert span { display: inline; }
+  .jump { flex-wrap: nowrap; gap: 0 0.9rem; overflow-x: auto; }
+  .jump button, .jump a { flex: none; letter-spacing: 0.12em; }
+  .ov-row { grid-template-columns: 1.25rem minmax(0, 1fr); }
+  .ov-row .ov-text { grid-column: 1 / -1; }
+  .ov-row .hex.pos { margin-top: 0.7rem; }
+  .orig { font-size: 1.38rem; }
+}
+
+/* 进入一卦时，六爻自下而上依次画出：这是画卦的本来顺序 */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .intro .spread .hex i, .intro .hexbtn button { animation: draw 0.5s both; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+  @keyframes draw { from { opacity: 0; transform: scaleX(0.6); } }
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#home"><span class="seal" aria-hidden="true">易</span><span class="brand-name">周易</span><span class="brand-sub">六十四卦</span></a>
+  <nav class="top-nav" aria-label="主导航">
+    <a href="#home" data-nav="home">卦卡</a>
+    <a href="#basics" data-nav="basics">入门</a>
+  </nav>
+</header>
+<main id="view" tabindex="-1">
+  <section class="lock">
+    <h1>周易六十四卦</h1>
+    <p id="lock-msg">正在载入卦文……</p>
+    <form id="lock-form" hidden>
+      <label for="pass">口令</label>
+      <input id="pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button type="submit" class="btn" id="unlock-btn">打开</button>
+    </form>
+  </section>
+</main>
+<footer class="foot">
+  <p>原文、译文、说明、总论录自黄寿祺、张善文《周易译注》（上海古籍出版社，2007），仅供个人学习。“结构”一栏按通行易例推算，不是书中内容。学习进度保存在这台设备上。</p>
+  <p id="sync-note" class="sync-note" hidden></p>
+</footer>
+<script>window.YJ_ENCRYPTED = true;</script>
+<script>
+/* 周易六十四卦：卦卡、详情、入门三个视图，按 location.hash 切换（#home / #basics / #gua-3）。
+   卦文从 hexagrams.json 读取；学习进度存在 db 的 learned 集合里（一卦一条），连不上时退回本机存储。 */
+'use strict';
+
+// 八卦：爻线自下而上，1 为阳爻
+const TRI = {
+  乾: { l: '111', img: '天', de: '健', wx: '金' },
+  兑: { l: '110', img: '泽', de: '说（悦）', wx: '金' },
+  离: { l: '101', img: '火', de: '丽（附着）', wx: '火' },
+  震: { l: '100', img: '雷', de: '动', wx: '木' },
+  巽: { l: '011', img: '风', de: '入', wx: '木' },
+  坎: { l: '010', img: '水', de: '陷（险）', wx: '水' },
+  艮: { l: '001', img: '山', de: '止', wx: '土' },
+  坤: { l: '000', img: '地', de: '顺', wx: '土' },
+};
+const POS = ['初', '二', '三', '四', '五', '上'];
+const SHI_NAMES = ['本宫卦（八纯卦）', '一世卦', '二世卦', '三世卦', '四世卦', '五世卦', '游魂卦', '归魂卦'];
+const SHI_POS = [6, 1, 2, 3, 4, 5, 4, 3];
+const CN = '〇一二三四五六七八九';
+
+let HEX = [];                 // 六十四卦记录
+const byLines = new Map();    // '100010' -> 卦
+const palace = new Map();     // 卦序 -> {gong, gen}
+let learned = new Map();      // 卦序 -> 标记时间
+let db = null;
+let filter = 'all';
+
+const $view = document.getElementById('view');
+const $sync = document.getElementById('sync-note');
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const paras = (s) => String(s || '').split(/\n+/).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join('');
+const cnNum = (n) => (n < 10 ? CN[n] : (n < 20 ? '' : CN[Math.floor(n / 10)]) + '十' + (n % 10 ? CN[n % 10] : ''));
+const linesOf = (h) => TRI[h.lower].l + TRI[h.upper].l;
+const flip = (s, idx) => s.split('').map((c, i) => (idx.includes(i) ? (c === '1' ? '0' : '1') : c)).join('');
+const fullName = (h) => (h.upper === h.lower ? `${h.name}为${TRI[h.upper].img}` : `${TRI[h.upper].img}${TRI[h.lower].img}${h.name}`);
+const lineLabel = (h, pos) => {
+  const nine = linesOf(h)[pos - 1] === '1' ? '九' : '六';
+  return pos === 1 || pos === 6 ? POS[pos - 1] + nine : nine + POS[pos - 1];
+};
+// 卦象：cls 可加 tri（八卦小图）；on 为要标红的爻位（1–6），用于“这是第几爻”的小图
+const hexFig = (lines, cls = '', on = 0) => `<span class="hex ${cls}" aria-hidden="true">${lines.split('').map((c, i) => `<i class="${c === '1' ? 'yang' : 'yin'}${i === on - 1 ? ' on' : ''}" style="--i:${i}"></i>`).join('')}</span>`;
+const hasText = (h) => Array.isArray(h.sections) && h.sections.length > 0;
+const guaLink = (h) => `<a href="#gua-${h.num}">${esc(h.name)}</a>`;
+const sectionOf = (h, type) => (h.sections || []).find((s) => s.type === type);
+
+// 大象传竖排：去掉“《象》曰：”，按“象；君子以……”断成两列
+function daxiangCols(h) {
+  const dx = sectionOf(h, 'daxiang');
+  if (!dx) return '';
+  const t = dx.text.replace(/^《象》曰[：:]\s*/, '');
+  const cut = t.indexOf('；') >= 0 ? t.indexOf('；') : t.indexOf('，');
+  const cols = cut >= 0 ? [t.slice(0, cut + 1), t.slice(cut + 1)] : [t];
+  return `<p class="vert">${cols.filter(Boolean).map((c) => `<span>${esc(c)}</span>`).join('')}</p>`;
+}
+const trigramsHtml = (h) => `<div class="trigrams">
+  <div>${hexFig(TRI[h.upper].l, 'tri')}上卦 <b>${h.upper}</b>　${TRI[h.upper].img}，${TRI[h.upper].de}</div>
+  <div>${hexFig(TRI[h.lower].l, 'tri')}下卦 <b>${h.lower}</b>　${TRI[h.lower].img}，${TRI[h.lower].de}</div>
+</div>`;
+
+/* ---------- 八宫（京房八宫卦序） ---------- */
+function buildPalaces() {
+  for (const [name, t] of Object.entries(TRI)) {
+    const base = t.l + t.l;
+    const seq = [base];
+    for (let n = 1; n <= 5; n++) seq.push(flip(base, [...Array(n).keys()]));
+    const you = flip(seq[5], [3]);
+    seq.push(you, base.slice(0, 3) + you.slice(3));
+    seq.forEach((ls, gen) => { const h = byLines.get(ls); if (h) palace.set(h.num, { gong: name, gen }); });
+  }
+}
+
+/* ---------- 爻位分析 ---------- */
+function yaoTags(h, pos) {
+  const ls = linesOf(h);
+  const yang = ls[pos - 1] === '1';
+  const odd = pos % 2 === 1;
+  const tags = [];
+  tags.push(yang === odd ? '当位' : '不当位');
+  if (pos === 2 || pos === 5) tags.push(pos === 2 ? '居下卦之中' : '居上卦之中');
+  const mate = pos <= 3 ? pos + 3 : pos - 3;
+  tags.push(ls[mate - 1] !== ls[pos - 1] ? `与${lineLabel(h, mate)}相应` : `与${lineLabel(h, mate)}无应`);
+  return `${yang ? '阳爻' : '阴爻'}居${odd ? '阳' : '阴'}位 · ${tags.join(' · ')}`;
+}
+
+/* ---------- 学习进度 ---------- */
+const LS_KEY = 'yijing.learned';
+function loadLocal() {
+  try {
+    const o = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+    learned = new Map(Object.entries(o).map(([k, v]) => [Number(k), v]));
+  } catch { /* 没有本机存储也能用 */ }
+}
+function saveLocal() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(Object.fromEntries(learned))); } catch { /* 同上 */ }
+}
+function note(msg) { $sync.textContent = msg; $sync.hidden = !msg; }
+
+async function initDb() {
+  let store = null;
+  try { store = await window.claude?.use?.('db'); } catch { store = null; }
+  if (!store) return;
+  db = store;
+  const timer = setTimeout(() => note('学习进度暂时连不上，现在显示的是这台设备上的记录。'), 10000);
+  db.collection('learned').onSnapshot((snap) => {
+    if (snap.metadata.fromCache) return;          // 等确认过的数据再覆盖本机记录
+    clearTimeout(timer); note('');
+    learned = new Map(snap.docs.map((d) => [Number(d.id), (d.data() || {}).at || 0]));
+    saveLocal();
+    route(false);
+  }, () => { clearTimeout(timer); db = null; note('学习进度没连上，这次的标记只保存在这台设备上。'); });
+}
+
+let writing = false;
+async function toggleLearned(num) {
+  if (writing) return;
+  writing = true;
+  const was = learned.has(num);
+  if (was) learned.delete(num); else learned.set(num, Date.now());
+  saveLocal();
+  route(false);
+  if (db) {
+    try {
+      const ref = db.doc('learned/' + num);
+      if (was) await ref.delete(); else await ref.set({ at: learned.get(num) });
+    } catch { note('这次标记没能同步，只保存在这台设备上。'); }
+  }
+  writing = false;
+}
+
+/* ---------- 首页 ---------- */
+function renderHome() {
+  const ready = HEX.filter(hasText);
+  const next = ready.find((h) => !learned.has(h.num));
+  const doneCount = HEX.filter((h) => learned.has(h.num)).length;
+
+  let today = '';
+  if (next) {
+    today = `<section class="spread">
+      ${hexFig(linesOf(next))}
+      <div class="spread-main">
+        <div class="kicker">今日一卦 · 第${cnNum(next.num)}卦</div>
+        <span class="name">${esc(next.name)}</span>
+        <div class="py">${esc(next.pinyin)}　${esc(fullName(next))}</div>
+        ${next.meaning ? `<div class="mean">象征 <b>${esc(next.meaning)}</b></div>` : ''}
+        ${sectionOf(next, 'guaci') ? `<p class="ci">${esc(sectionOf(next, 'guaci').text)}</p>` : ''}
+        <div class="actions"><a class="btn" href="#gua-${next.num}">读这一卦</a></div>
+      </div>
+      ${daxiangCols(next)}
+    </section>`;
+  } else if (ready.length) {
+    today = `<section class="spread"><div class="spread-main" style="grid-column:1/-1">
+      <div class="kicker">今日一卦</div>
+      <div class="mean">已录入的${cnNum(ready.length)}卦都读完了，其余各卦录入后会接着排在这里。</div></div></section>`;
+  }
+
+  const ticks = HEX.map((h) => `<i class="${learned.has(h.num) ? 'done' : hasText(h) ? 'ready' : ''}"></i>`).join('');
+  const filters = [['all', '全部'], ['upper', '上经'], ['lower', '下经'], ['todo', '未学'], ['done', '已学']];
+  const show = HEX.filter((h) => {
+    if (filter === 'upper') return h.num <= 30;
+    if (filter === 'lower') return h.num > 30;
+    if (filter === 'todo') return !learned.has(h.num);
+    if (filter === 'done') return learned.has(h.num);
+    return true;
+  });
+
+  const cards = show.map((h) => `<a class="card${hasText(h) ? '' : ' pending'}" href="#gua-${h.num}">
+      <span class="no">${cnNum(h.num)}</span>
+      ${learned.has(h.num) ? '<span class="stamp">已学</span>' : ''}
+      ${hexFig(linesOf(h))}
+      <span class="name">${esc(h.name)}</span>
+      <span class="py">${esc(h.pinyin)}</span>
+      <span class="sub">${esc(fullName(h))}</span>
+      <span class="mean">${hasText(h) ? esc(h.meaning || '') : '待录'}</span>
+    </a>`).join('');
+
+  $view.innerHTML = `${today}
+    <div class="ticks" role="img" aria-label="六十四卦进度：已学 ${doneCount} 卦，已录入 ${ready.length} 卦">${ticks}</div>
+    <div class="bar">
+      <div class="filters" role="group" aria-label="筛选">
+        ${filters.map(([k, t]) => `<button type="button" data-filter="${k}" aria-pressed="${filter === k}">${t}</button>`).join('')}
+      </div>
+      <div class="progress">已学 <b>${doneCount}</b> / 64　已录入 ${ready.length} 卦</div>
+    </div>
+    ${cards ? `<div class="grid">${cards}</div>` : '<p class="empty">这个筛选下没有卦。</p>'}`;
+}
+
+/* ---------- 详情页 ---------- */
+function notesHtml(notes) {
+  if (!notes || !notes.length) return '';
+  return `<details class="notes"><summary>注释${cnNum(notes.length)}条</summary><dl>${notes.map((n) => `<div><dt>${esc(n.term)}</dt><dd>${esc(n.gloss)}</dd></div>`).join('')}</dl></details>`;
+}
+function bodyHtml(s) {
+  return `<p class="orig">${esc(s.text)}</p>
+    ${s.trans ? `<p class="trans">${esc(s.trans)}</p>` : ''}
+    ${notesHtml(s.notes)}
+    ${s.comment ? `<div class="comment"><span>${esc(s.comment_label || '说明')}</span>${paras(s.comment)}</div>` : ''}`;
+}
+function secHtml(s, opts = {}) {
+  return `<article class="sec"${opts.id ? ` id="${opts.id}"` : ''}>
+    <header class="sec-head">${opts.fig || ''}<h3>${esc(opts.label || s.label)}</h3>${opts.tags ? `<span class="tags">${esc(opts.tags)}</span>` : ''}</header>
+    ${bodyHtml(s)}
+    ${(opts.subs || []).map((x) => `<div class="subsec"><div class="sub-label">${esc(x.label)}</div>${bodyHtml(x)}</div>`).join('')}
+  </article>`;
+}
+
+// 一卦总览：卦辞、大象和六条爻辞先列在一起，点任意一条跳到它的详解
+function overviewHtml(h) {
+  const S = h.sections;
+  const strip = (t, label) => String(t || '').replace(new RegExp('^' + label + '[，,：:]\\s*'), '');
+  const row = (jump, fig, label, orig, trans, cls = '') => `<button type="button" class="ov-row ${cls}" data-jump="${jump}">
+      ${fig}<span class="ov-label">${esc(label)}</span>
+      <span class="ov-text"><span class="ov-orig">${esc(orig)}</span>${trans ? `<span class="ov-trans">${esc(trans)}</span>` : ''}</span>
+    </button>`;
+  const blank = '<span class="hex pos" aria-hidden="true"></span>';
+  const rows = [];
+  const gc = sectionOf(h, 'guaci');
+  const dx = sectionOf(h, 'daxiang');
+  if (gc) rows.push(row('sec-guaci', blank, '卦辞', gc.text, gc.trans));
+  if (dx) rows.push(row('sec-daxiang', blank, '大象', dx.text.replace(/^《象》曰[：:]\s*/, ''), String(dx.trans || '').replace(/^《象传》说[：:]\s*/, '')));
+  let first = true;
+  for (let pos = 1; pos <= 7; pos++) {
+    const yao = S.find((s) => (s.type === 'yao' || s.type === 'yong') && s.pos === pos);
+    if (!yao) continue;
+    const label = pos <= 6 ? lineLabel(h, pos) : yao.label;
+    rows.push(row(`yao-${pos}`, pos <= 6 ? hexFig(linesOf(h), 'pos', pos) : blank, label, strip(yao.text, label), strip(yao.trans, label), first ? 'sep' : ''));
+    first = false;
+  }
+  return `<section class="group" id="g-overview"><h2>一卦总览</h2>
+    <p class="hint">先把卦辞和六爻通读一遍，再点任意一条看它的注释和说明。六爻自下而上：初、二、三、四、五、上。</p>
+    <div class="ov">${rows.join('')}</div></section>`;
+}
+
+function structHtml(h) {
+  const ls = linesOf(h);
+  const cuo = byLines.get(flip(ls, [0, 1, 2, 3, 4, 5]));
+  const zong = byLines.get(ls.split('').reverse().join(''));
+  const hu = byLines.get(ls.slice(1, 4) + ls.slice(2, 5));
+  const p = palace.get(h.num);
+  const shi = p ? SHI_POS[p.gen] : null;
+  const ying = shi ? (shi <= 3 ? shi + 3 : shi - 3) : null;
+  return `<section class="group" id="g-struct"><h2>卦象结构</h2>
+    <p class="hint">这一栏按通行易例推算，不是《周易译注》的内容。</p>
+    <dl class="struct">
+    <dt>错卦</dt><dd>${cuo.num === h.num ? '—' : guaLink(cuo)}<span class="hint">六爻全变</span></dd>
+    <dt>综卦</dt><dd>${zong.num === h.num ? '与本卦相同' : guaLink(zong)}<span class="hint">上下颠倒</span></dd>
+    <dt>互卦</dt><dd>${hu.num === h.num ? '与本卦相同' : guaLink(hu)}<span class="hint">取二三四爻、三四五爻</span></dd>
+    ${p ? `<dt>八宫</dt><dd>${p.gong}宫${SHI_NAMES[p.gen]}，五行属${TRI[p.gong].wx}；世爻在${POS[shi - 1]}，应爻在${POS[ying - 1]}</dd>` : ''}
+    ${h.xugua ? `<dt>序卦</dt><dd>${esc(h.xugua)}</dd>` : ''}
+  </dl></section>`;
+}
+
+function renderGua(h) {
+  const ls = linesOf(h);
+  const prev = HEX[h.num - 2];
+  const nextH = HEX[h.num];
+  const isDone = learned.has(h.num);
+  const ready = hasText(h);
+  const learnBtn = `<button type="button" class="btn ${isDone ? 'done' : ''}" data-learn="${h.num}">${isDone ? '已学 · 点此取消' : '标记为已学'}</button>`;
+  const lineBtns = ls.split('').map((c, i) => `<button type="button" class="${c === '1' ? 'yang' : 'yin'}" style="--i:${i}" ${ready ? `data-jump="yao-${i + 1}"` : 'disabled'} aria-label="${lineLabel(h, i + 1)}"><i></i></button>`).join('');
+
+  const spread = `<header class="spread">
+    <div class="hexbtn">${lineBtns}</div>
+    <div class="spread-main">
+      <div class="kicker">第${cnNum(h.num)}卦 · ${h.num <= 30 ? '上经' : '下经'}</div>
+      <h1>${esc(h.name)}</h1>
+      <div class="py">${esc(h.pinyin)}　${esc(fullName(h))}</div>
+      ${h.meaning ? `<div class="mean">象征 <b>${esc(h.meaning)}</b></div>` : ''}
+      ${trigramsHtml(h)}
+    </div>
+    ${daxiangCols(h)}
+  </header>`;
+
+  let body;
+  if (!ready) {
+    body = `<div class="pending-box"><p>这一卦的卦辞、爻辞、译文和说明还没有录入。下面的卦象结构是按卦形推算的，现在就可以看。</p></div>
+      ${structHtml(h)}`;
+  } else {
+    const S = h.sections;
+    const pick = (t) => S.filter((s) => s.type === t);
+    const groups = [overviewHtml(h)];
+    const jump = [['g-overview', '总览']];
+
+    const head = [...pick('guaci'), ...pick('tuan'), ...pick('daxiang'), ...pick('xiang_all')];
+    if (head.length) {
+      groups.push(`<section class="group" id="g-gua"><h2>卦辞 · 彖 · 象</h2>${head.map((s) => secHtml(s, { id: `sec-${s.type}` })).join('')}</section>`);
+      jump.push(['g-gua', '卦辞']);
+    }
+
+    const yaoHtml = [];
+    for (let pos = 1; pos <= 7; pos++) {
+      const yao = S.find((s) => (s.type === 'yao' || s.type === 'yong') && s.pos === pos);
+      if (!yao) continue;
+      const subs = S.filter((s) => (s.type === 'xiaoxiang' || s.type === 'yongxiang') && s.pos === pos).map((s) => ({ ...s, label: '象传' }));
+      yaoHtml.push(secHtml(yao, pos <= 6
+        ? { id: `yao-${pos}`, subs, label: lineLabel(h, pos), tags: yaoTags(h, pos), fig: hexFig(ls, 'pos', pos) }
+        : { id: `yao-${pos}`, subs }));
+    }
+    if (yaoHtml.length) {
+      groups.push(`<section class="group" id="g-yao"><h2>六爻详解</h2>${yaoHtml.join('')}</section>`);
+      jump.push(['g-yao', '六爻']);
+    }
+
+    const wy = pick('wenyan');
+    if (wy.length) {
+      groups.push(`<section class="group" id="g-wenyan"><h2>文言</h2>${wy.map((s) => secHtml(s, { tags: s.pos && s.pos <= 6 ? `释${lineLabel(h, s.pos)}` : '' })).join('')}</section>`);
+      jump.push(['g-wenyan', '文言']);
+    }
+
+    if (h.summary) {
+      groups.push(`<section class="group" id="g-summary"><h2>总论</h2><div class="summary">${paras(h.summary)}</div></section>`);
+      jump.push(['g-summary', '总论']);
+    }
+    groups.push(structHtml(h));
+    jump.push(['g-struct', '结构']);
+
+    body = `<p class="hint">点卦象上的任意一爻，跳到那一爻的详解。</p>
+      <nav class="jump" aria-label="本卦目录"><a href="#home">← 卦卡</a>${jump.map(([id, t]) => `<button type="button" data-jump="${id}">${t}</button>`).join('')}</nav>
+      ${groups.join('')}
+      <div class="end-actions">${learnBtn}</div>`;
+  }
+
+  $view.innerHTML = `<article class="gua">${spread}${body}
+    <div class="pager">
+      <span>${prev ? `<a href="#gua-${prev.num}">← ${esc(prev.name)}</a>` : ''}</span>
+      <span>${nextH ? `<a href="#gua-${nextH.num}">${esc(nextH.name)} →</a>` : ''}</span>
+    </div></article>`;
+}
+
+/* ---------- 入门页 ---------- */
+function renderBasics() {
+  const rows = Object.entries(TRI).map(([k, t]) => `<tr><td>${k}</td><td>${hexFig(t.l)}</td><td>${t.img}</td><td>${t.de}</td><td>${t.wx}</td></tr>`).join('');
+  const zhun = HEX[2];
+  $view.innerHTML = `<div class="basics">
+    <header><h1>先认卦象，再读卦文</h1>
+      <p class="src">这一页是为读卦卡准备的最少知识，按通行易例整理，不是《周易译注》的原文。书末附录《读易要例》录入后会补充在这里。</p></header>
+
+    <section><h2>阴阳两爻</h2>
+      <p>一条完整的横线是阳爻，中间断开的是阴爻。阳爻在爻辞里称“九”，阴爻称“六”。</p></section>
+
+    <section><h2>八卦</h2>
+      <p>三条爻叠成一个八卦。每个八卦有一个基本的象和一种性情，六十四卦的卦名和卦义大多从这两样推出来。</p>
+      <div class="tablewrap"><table class="tri"><thead><tr><th>卦名</th><th>卦形</th><th>象</th><th>性情</th><th>五行</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+
+    <section><h2>六十四卦怎么数</h2>
+      <p>两个八卦上下相叠成一卦。下面的叫下卦（内卦），上面的叫上卦（外卦）。六条爻从下往上数：初、二、三、四、五、上。</p>
+      <div class="example">${hexFig(linesOf(zhun))}<p>屯卦是下震上坎，雷在下、水（云）在上，所以叫“水雷屯”。最下面一条是阳爻，称“初九”；第二条是阴爻，称“六二”；最上面一条是阴爻，称“上六”。</p></div></section>
+
+    <section><h2>看一爻先看三件事</h2>
+      <ul>
+        <li><b>当位</b>：初、三、五是阳位，二、四、上是阴位。阳爻居阳位、阴爻居阴位叫当位（得正），反之叫不当位。</li>
+        <li><b>得中</b>：二爻在下卦正中，五爻在上卦正中。居中的爻通常评价较好，五爻又称尊位。</li>
+        <li><b>相应</b>：初与四、二与五、三与上两两对应。一阴一阳叫有应，同为阴或同为阳叫无应。</li>
+      </ul>
+      <p>每条爻辞旁边的小字就是这三件事的结果，对照着读，能看出爻辞的吉凶从哪里来。</p></section>
+
+    <section><h2>一卦里有哪些文字</h2>
+      <ul>
+        <li><b>卦辞、爻辞</b>是“经”，最古老的部分。</li>
+        <li><b>《彖》</b>解释卦名和卦辞；<b>《象》</b>分大象（讲全卦，常说“君子以……”）和小象（讲每一爻）；<b>《文言》</b>只有乾、坤两卦有。这些是“传”，是后人对经的解释。</li>
+        <li><b>译文、注释、说明、总论</b>是《周易译注》作者的今译和讲解。</li>
+      </ul></section>
+
+    <section><h2>每天一卦的读法</h2>
+      <ol>
+        <li>先看卦象和上下卦，自己猜一猜卦名为什么这样取。</li>
+        <li>读“一卦总览”，把卦辞和六条爻辞连起来过一遍，记住大象那句“君子以……”。</li>
+        <li>再从初爻到上爻逐条看详解，留意每一爻的位置和吉凶怎样变化。</li>
+        <li>最后读总论，把全卦串起来，再标记为已学。</li>
+      </ol>
+      <p>乾、坤两卦带《文言》，篇幅是别的卦的几倍，可以各分两三天。</p></section>
+  </div>`;
+}
+
+/* ---------- 路由 ---------- */
+function route(resetScroll = true) {
+  const name = (location.hash || '#home').slice(1);
+  const m = /^gua-(\d+)$/.exec(name);
+  const h = m ? HEX[Number(m[1]) - 1] : null;
+  const y = window.scrollY;
+  $view.classList.toggle('intro', resetScroll);   // 只在换页时播放画卦动画，标记进度时不重播
+  if (h) renderGua(h); else if (name === 'basics') renderBasics(); else renderHome();
+  const nav = h || name !== 'basics' ? 'home' : 'basics';
+  document.querySelectorAll('[data-nav]').forEach((a) => {
+    if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  document.title = h ? `${h.name}卦 · 周易六十四卦` : '周易六十四卦';
+  window.scrollTo(0, resetScroll ? 0 : y);
+}
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-filter],[data-jump],[data-learn]');
+  if (!t) return;
+  if (t.dataset.filter) { filter = t.dataset.filter; route(false); }
+  else if (t.dataset.jump) { document.getElementById(t.dataset.jump)?.scrollIntoView({ block: 'start' }); }
+  else if (t.dataset.learn) { toggleLearned(Number(t.dataset.learn)); }
+});
+window.addEventListener('hashchange', () => route(true));
+
+/* ---------- 加密安装版：取密文、用口令解开（做法与 quiz844 相同） ---------- */
+const PASS_KEY = 'yijing.pass';
+const normPass = (t) => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
+const fromB64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+async function decryptPack(pack, pass) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: fromB64(pack.salt), iterations: pack.iter, hash: 'SHA-256' },
+    base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(pack.iv) }, key, fromB64(pack.data));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+function loadEncrypted() {
+  const $msg = document.getElementById('lock-msg');
+  const $form = document.getElementById('lock-form');
+  const $pass = document.getElementById('pass');
+  const $btn = document.getElementById('unlock-btn');
+  return new Promise((resolve) => {
+    if (!window.crypto || !crypto.subtle) { $msg.textContent = '这个浏览器不支持解密，请用 Safari 或 Chrome 打开。'; return; }
+    let pack = null;
+    const tryPass = (pass, quiet) => decryptPack(pack, pass).then((data) => {
+      try { localStorage.setItem(PASS_KEY, pass); } catch { /* 存不了就每次输入 */ }
+      resolve(data);
+      return true;
+    }, () => { if (!quiet) $msg.textContent = '口令不对，再核对一下。'; return false; });
+    const ask = () => {
+      $msg.textContent = '卦文是加密的，第一次打开要输入口令。口令只存在这台设备上，以后不用再输。';
+      $form.hidden = false;
+    };
+    fetch('data.enc').then((res) => { if (!res.ok) throw new Error('data'); return res.json(); }).then((data) => {
+      pack = data;
+      let saved = null;
+      try { saved = localStorage.getItem(PASS_KEY); } catch { saved = null; }
+      if (!saved) { ask(); return; }
+      tryPass(saved, true).then((ok) => { if (!ok) ask(); });
+    }, () => { $msg.textContent = '卦文文件没取到。第一次打开需要联网，连上网后重新打开一次。'; });
+    $form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!pack) return;
+      $btn.disabled = true;
+      tryPass(normPass($pass.value), false).then(() => { $btn.disabled = false; });
+    });
+  });
+}
+
+async function start() {
+  loadLocal();
+  if (window.YJ_ENCRYPTED) {
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* 没有离线缓存也能用 */ });
+    HEX = await loadEncrypted();
+  } else {
+    try {
+      const res = await fetch('hexagrams.json');
+      if (!res.ok) throw new Error(res.status);
+      HEX = await res.json();
+    } catch {
+      $view.innerHTML = '<p class="loading">卦文没有载入成功。请刷新页面再试一次。</p>';
+      return;
+    }
+  }
+  HEX.forEach((h) => byLines.set(linesOf(h), h));
+  buildPalaces();
+  route(true);
+  if (!window.YJ_ENCRYPTED) initDb();
+}
+start();
+
+</script>
+</body>
+</html>
