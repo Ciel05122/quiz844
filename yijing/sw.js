@@ -1,7 +1,7 @@
-// 周易六十四卦的离线存储（版本 4d540f0e1c）。
+// 周易六十四卦的离线存储（版本 9a4dc7b282）。
 // 页面和卦文：有网先取新的（最多等 3 秒），没网或太慢就用设备上存的那份，所以更新在联网后第一次打开就生效。
 // 字体和图标的文件名带指纹，存一次就不再取。
-const FILES = ["./","data.enc","manifest.webmanifest","fonts/song.a37d507385.woff2","fonts/kai.832ad893e9.woff2","icon-192.661a1f9c36.png","icon-512.b4dc948628.png"];
+const FILES = ["./","data.enc","manifest.webmanifest","fonts/song.cab92db74d.woff2","fonts/kai.2aaeb8c018.woff2","icon-192.661a1f9c36.png","icon-512.b4dc948628.png"];
 const FIXED = /\.(woff2|png)$/;
 const keyOf = (url) => new URL(url, self.registration.scope).pathname.replace(/index\.html$/, '');
 
