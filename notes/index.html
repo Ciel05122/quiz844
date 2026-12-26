@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>重要记录</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- 解密后的内容只在本机显示：页面不能向别的网站发请求，只允许显示记录里自带的图片 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' https://*.supabase.co; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1917" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="重要记录">
+<style>
+/* 配色和字体沿用「我的记录」：象牙白底、暖墨字，赤陶只给当前栏目、计时和收藏；
+   宋体只给记录原文（不加粗），其余一律黑体，这样一眼能分清哪些是原话。 */
+:root {
+  --bg: #faf9f5; --card: #ffffff; --line: rgba(20, 20, 19, .1); --ink: #141413; --muted: #6b6a65;
+  --accent: #b4532f; --accent-soft: rgba(217, 119, 87, .13); --on-accent: #ffffff;
+  --serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "SimSun", serif;
+  --sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --tab: 58px; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1917; --card: #24231f; --line: rgba(240, 238, 230, .13); --ink: #ece9df; --muted: #a6a398;
+    --accent: #e08a68; --accent-soft: rgba(224, 138, 104, .16); --on-accent: #1a1917; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+h1 { font-size: 1.65rem; line-height: 1.3; font-weight: 650; }
+h2 { font-size: 1.12rem; line-height: 1.4; font-weight: 650; margin: 2.2rem 0 .5rem; }
+h3 { font-size: 1rem; font-weight: 650; margin: 1.5rem 0 .3rem; }
+main { max-width: 44rem; margin: 0 auto; padding: calc(1.4rem + env(safe-area-inset-top)) 1.1rem calc(var(--tab) + 2.5rem + env(safe-area-inset-bottom)); outline: none; }
+.sub { color: var(--muted); font-size: .9rem; }
+
+/* 口令页 */
+#lock { max-width: 26rem; padding-top: 18vh; }
+#lock form { margin-top: 1.4rem; }
+#lock label { display: block; font-size: .9rem; color: var(--muted); margin-bottom: .4rem; }
+#lock p { margin-top: .7rem; }
+.input { width: 100%; padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 1.2rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-weight: 550; }
+.btn.main { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:disabled { opacity: .5; }
+#lock .btn { width: 100%; margin-top: .8rem; }
+.link { border: 0; background: none; padding: .55rem 0; color: var(--ink); text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 4px; font-size: .92rem; }
+
+/* 底栏 */
+.tabs { position: fixed; inset: auto 0 0; display: flex; justify-content: center; background: var(--bg); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
+.tabs a { flex: 1; max-width: 8rem; height: var(--tab); display: grid; place-items: center; color: var(--muted); text-decoration: none; font-size: .95rem; }
+.tabs a[aria-current] { color: var(--accent); font-weight: 650; }
+
+/* 今天：口述 */
+.speak { margin-top: 1.2rem; padding: 1.15rem 1.15rem 1.2rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.speak .q { font-size: 1.35rem; line-height: 1.45; font-weight: 600; margin: .15rem 0 .5rem; text-wrap: balance; }
+.speak .row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.1rem; margin-top: .9rem; }
+.clock { font-variant-numeric: tabular-nums; font-size: 3.1rem; line-height: 1.1; font-weight: 300; color: var(--accent); margin: .4rem 0 .2rem; }
+.week { display: flex; flex-wrap: wrap; gap: .5rem .4rem; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--line); align-items: center; font-size: .88rem; color: var(--muted); }
+.week i { flex: none; width: 1.65rem; height: 1.65rem; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-style: normal; font-size: .78rem; }
+.week i.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.week span { margin-left: auto; white-space: nowrap; }
+
+/* 记录 */
+.tx { font-family: var(--serif); font-size: 1.06rem; line-height: 1.85; white-space: pre-wrap; overflow-wrap: anywhere; }
+.tx.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.gap { color: var(--muted); }
+.why { margin-top: .7rem; font-size: .92rem; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .8rem; font-size: .85rem; color: var(--muted); }
+.meta .star { margin-left: auto; }
+.star { border: 0; background: none; padding: .5rem 0 .5rem .8rem; color: var(--muted); font-size: .85rem; }
+.star[aria-pressed=true] { color: var(--accent); font-weight: 600; }
+.note { padding: .55rem 0 1rem; border-top: 1px solid var(--line); }
+.note .cmt { margin-top: .5rem; padding-left: .9rem; font-size: .98rem; color: var(--muted); }
+.note img { display: block; max-width: 100%; height: auto; max-height: 75vh; margin-top: .6rem; border-radius: 10px; background: var(--line); }
+mark { background: var(--accent-soft); color: inherit; border-radius: 2px; }
+details.pick { border-top: 1px solid var(--line); }
+details.pick:last-child { border-bottom: 1px solid var(--line); }
+.pick > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem 0; }
+.pick > summary::-webkit-details-marker { display: none; }
+.pick > summary time { flex: none; font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pick[open] > summary b { font-weight: 650; }
+.pick > summary b { font-weight: 450; }
+.pick .in { padding-bottom: 1.2rem; }
+
+/* 重要：四个主题 */
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem; margin-top: 1rem; padding: .25rem; border-radius: 13px; background: var(--line); }
+.seg a { display: grid; place-items: center; min-height: 40px; border-radius: 10px; color: var(--ink); text-decoration: none; font-size: .95rem; }
+.seg a[aria-current] { background: var(--card); font-weight: 650; }
+
+/* 全部：搜索和筛选 */
+.tools { position: sticky; top: 0; z-index: 3; margin: .9rem -1.1rem 0; padding: calc(.5rem + env(safe-area-inset-top)) 1.1rem .6rem; background: var(--bg); }
+.filters { display: flex; gap: .5rem; margin-top: .55rem; }
+.filters select, .filters button { min-width: 0; flex: 1; height: 42px; padding: 0 .7rem; border: 1px solid var(--line); border-radius: 11px; background: var(--card); font-size: .92rem; }
+.filters button { flex: none; padding: 0 1rem; }
+.filters button[aria-pressed=true] { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.count { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 2.6rem; font-size: .88rem; color: var(--muted); }
+
+/* 学习 */
+.guide p, .guide li { margin: .5rem 0; }
+.guide ol, .guide ul { padding-left: 1.4rem; }
+.guide table { width: 100%; border-collapse: collapse; margin-top: .6rem; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: .65rem .8rem .65rem 0; border-top: 1px solid var(--line); }
+.guide th { white-space: nowrap; font-weight: 600; }
+.nb { white-space: nowrap; }
+.ref { border: 0; background: none; padding: .1rem .1rem; margin: 0; text-decoration: underline; text-decoration-color: var(--muted); text-underline-offset: 4px; font-variant-numeric: tabular-nums; }
+.foot { margin-top: 2.6rem; padding-top: .8rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+
+dialog { width: min(40rem, calc(100vw - 1.6rem)); max-height: 82vh; padding: 0; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); overflow: auto; }
+dialog::backdrop { background: rgba(10, 10, 9, .5); }
+dialog .in { padding: 1.1rem 1.15rem 1.3rem; }
+dialog h2 { margin: 0 0 .2rem; }
+dialog .btn { width: 100%; margin-top: 1.2rem; }
+</style>
+</head>
+<body>
+<main id="lock">
+  <h1>重要记录</h1>
+  <p class="sub" id="lockMsg" role="status">正在打开……</p>
+  <form id="lockForm" hidden>
+    <label for="pass">口令（字母和数字，横线可以不输）</label>
+    <input class="input" id="pass" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false">
+    <button class="btn main" id="unlock" type="submit">打开</button>
+    <p class="sub">想放到桌面：在 Safari 点“分享”，选“添加到主屏幕”。从桌面图标第一次打开时，要再输一次口令。</p>
+  </form>
+</main>
+<main id="view" tabindex="-1" hidden></main>
+<nav class="tabs" id="tabs" aria-label="栏目" hidden>
+  <a href="#today">今天</a><a href="#picks">重要</a><a href="#all">全部</a><a href="#learn">学习</a>
+</nav>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const PASS_KEY = 'notes.pass', STATE_KEY = 'notes.v1';
+
+/* 小工具：所有记录文字都用 textContent 放进页面，不当作网页代码执行 */
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+    else if (k === 'class') node.className = v;
+    else node.setAttribute(k, v === true ? '' : v);
+  }
+  node.append(...kids.flat().filter((x) => x != null && x !== false));
+  return node;
+}
+
+function boot(DB) {
+  const NOTES = DB.notes, G = DB.guide;
+  const BY = new Map(NOTES.map((n) => [n.n, n]));
+  const PICK = new Map(DB.picks.map((p) => [p.n, p]));
+  const PARTS = [...new Set(DB.picks.map((p) => p.part))];
+  const SHORT = G.part_names;
+  const HIDE = new Set(G.hide_tags);
+
+  /* ---------- 本机记录：收藏、哪天说过 ---------- */
+  const S = { stars: [], done: {}, skip: 0 };
+  try { Object.assign(S, JSON.parse(localStorage.getItem(STATE_KEY) || '{}')); } catch { /* 读不到就从头开始 */ }
+  const save = () => { try { localStorage.setItem(STATE_KEY, JSON.stringify(S)); } catch { /* 存不了也能看 */ } };
+  const dayKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const md = (n) => `${+n.time.slice(5, 7)}/${+n.time.slice(8, 10)}`;
+  const when = (n) => `${n.time.slice(0, 4)}年${+n.time.slice(5, 7)}月${+n.time.slice(8, 10)}日 ${n.time.slice(11, 16)}`;
+
+  /* ---------- 记录的零件 ---------- */
+  const starBtn = (n) => {
+    const b = el('button', { class: 'star', type: 'button' });
+    const paint = () => { const on = S.stars.includes(n.n); b.setAttribute('aria-pressed', on); b.textContent = on ? '已收藏' : '收藏'; };
+    b.addEventListener('click', () => { S.stars = S.stars.includes(n.n) ? S.stars.filter((x) => x !== n.n) : [...S.stars, n.n]; save(); paint(); });
+    paint(); return b;
+  };
+  const textBox = (text, q) => {
+    const box = el('div', { class: 'tx' });
+    const t = (text || '').trim() || '（这条没有文字）';
+    if (!q) { box.textContent = t; return box; }
+    const low = t.toLowerCase(), key = q.toLowerCase(); let at = 0, hit;
+    while ((hit = low.indexOf(key, at)) >= 0) { box.append(t.slice(at, hit), el('mark', {}, t.slice(hit, hit + key.length))); at = hit + key.length; }
+    box.append(t.slice(at)); return box;
+  };
+  const fold = (tx, text, opened) => {
+    if (text.length <= 170 && text.split('\n').length <= 7) return [tx];
+    const b = el('button', { class: 'link', type: 'button', onclick: () => set(!tx.classList.contains('clamp')) });
+    const set = (shut) => { tx.classList.toggle('clamp', shut); b.textContent = shut ? '展开' : '收起'; b.setAttribute('aria-expanded', !shut); };
+    set(!opened); return [tx, b];
+  };
+  const extras = (n) => {
+    const out = (n.comments || []).filter((c) => c.text).map((c) => el('div', { class: 'tx cmt' }, '备注：' + c.text.trim()));
+    const pics = n.images || [];
+    if (pics.length) {
+      const b = el('button', { class: 'link', type: 'button', onclick: () => {
+        b.replaceWith(...pics.map((m, i) => {
+          const img = el('img', { src: m.url, alt: `图片 ${i + 1}`, width: m.w, height: m.h });
+          img.addEventListener('error', () => img.replaceWith(el('p', { class: 'sub' }, `图片 ${i + 1} 没有打开，图片要联网才能看。`)));
+          return img;
+        }));
+      } }, `看 ${pics.length} 张图片`);
+      out.push(b);
+    }
+    return out;
+  };
+  // 精选记录的正文：节选时先给节选，可以换成整条
+  const pickBody = (p, short) => {
+    const n = BY.get(p.n), box = el('div');
+    const full = (fresh) => box.replaceChildren(...(fresh && short ? fold(textBox(n.text), n.text || '') : [textBox(n.text)]), ...extras(n));
+    if (p.excerpts) {
+      p.excerpts.forEach((t, i) => { if (i) box.append(el('p', { class: 'gap' }, '……')); box.append(...(short ? fold(textBox(t), t) : [textBox(t)])); });
+      box.append(el('button', { class: 'link', type: 'button', onclick: () => full(false) }, '看整条'));
+    } else full(true);
+    return [el('div', { class: 'meta' }, el('span', {}, when(n)), p.source !== '自己写' && el('span', {}, p.source === '摘录' ? '摘录' : 'AI 的回答'), starBtn(n)),
+      box, p.why && el('p', { class: 'why' }, p.why)];
+  };
+  const pickRow = (p) => {
+    const inside = el('div', { class: 'in' });
+    const d = el('details', { class: 'pick', ontoggle: () => { if (d.open && !inside.firstChild) inside.append(...pickBody(p).filter(Boolean)); } },
+      el('summary', {}, el('b', {}, p.title), el('time', {}, md(BY.get(p.n)))), inside);
+    return d;
+  };
+  const openSheet = (num) => {
+    const n = BY.get(num), p = PICK.get(num), sheet = $('sheet');
+    sheet.replaceChildren(el('div', { class: 'in' }, el('h2', { id: 'sheetTitle' }, p ? p.title : when(n)),
+      ...(p ? pickBody(p).filter(Boolean) : [el('div', { class: 'meta' }, starBtn(n)), textBox(n.text), ...extras(n)]),
+      el('button', { class: 'btn', type: 'button', onclick: () => sheet.close() }, '关闭')));
+    sheet.showModal(); sheet.scrollTop = 0;
+  };
+  $('sheet').addEventListener('click', (e) => { if (e.target === $('sheet')) $('sheet').close(); });
+  // 学法、分析是随数据一起加密的固定文字，里面的 [[编号]] 换成可以点开的日期
+  const guide = (html) => {
+    const box = el('div', { class: 'guide' });
+    box.innerHTML = html.replace(/（\[\[[^（）]*?\]\]）/g, '<span class="nb">$&</span>').replace(/\[\[(\d+)\]\]/g, (_, x) => `<button class="ref" type="button" data-n="${x}">${md(BY.get(+x))}</button>`);
+    box.addEventListener('click', (e) => { const b = e.target.closest('.ref'); if (b) openSheet(+b.dataset.n); });
+    return box;
+  };
+
+  /* ---------- 今天 ---------- */
+  let timer = 0, luck = null;
+  const own = DB.picks.filter((p) => p.source === '自己写');
+  const topic = () => {
+    const k = Object.keys(S.done).filter((d) => d !== dayKey(new Date())).length + S.skip;
+    if (k < G.prompts.length) return G.prompts[k];
+    const p = own[(k * 37) % own.length];
+    return { q: p.title, n: p.n };
+  };
+  function speakCard() {
+    const card = el('section', { class: 'speak', 'aria-label': '今天的口述' });
+    const week = () => {
+      const now = new Date(), days = [...Array(7)].map((_, i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6 + i));
+      const hit = days.filter((d) => S.done[dayKey(d)]).length;
+      return el('div', { class: 'week', role: 'img', 'aria-label': `最近七天说了 ${hit} 天` },
+        days.map((d) => el('i', { class: S.done[dayKey(d)] ? 'on' : '' }, '日一二三四五六'[d.getDay()])), el('span', {}, `说了 ${hit} 天`));
+    };
+    const stage = (name) => {
+      clearInterval(timer);
+      const t = topic(), done = S.done[dayKey(new Date())];
+      const head = (label) => [el('p', { class: 'sub' }, label), el('p', { class: 'q' }, t.q)];
+      const look = t.n && el('button', { class: 'link', type: 'button', onclick: () => openSheet(t.n) }, '看当时的记录');
+      const run = (label, sec, tip, next, nextLabel) => {
+        const clock = el('div', { class: 'clock', role: 'timer' }), end = Date.now() + sec * 1000;
+        const go = el('button', { class: 'btn main', type: 'button', onclick: () => stage(next) }, nextLabel);
+        const msg = el('p', { class: 'sub' }, tip);
+        const tick = () => {
+          const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+          clock.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+          if (!left) { clearInterval(timer); msg.textContent = '时间到。'; }
+        };
+        card.replaceChildren(...head(label), clock, msg, el('div', { class: 'row' }, go, el('button', { class: 'link', type: 'button', onclick: () => stage('idle') }, '重来')));
+        tick(); timer = setInterval(tick, 250);
+      };
+      if (name === 'first') return run('第一遍', 120, '打开手机的语音输入，对着它说。不停，也不改。', 'mark', '说完了');
+      if (name === 'second') return run('第二遍', 60, '先说结论，再说理由。', 'done', '说完了');
+      if (name === 'mark') return card.replaceChildren(...head('看一遍转出来的文字'),
+        el('p', {}, '只标三处：停顿的地方、跳步的地方、别人听不懂的词。'),
+        el('div', { class: 'row' }, el('button', { class: 'btn main', type: 'button', onclick: () => stage('second') }, '开始第二遍'), el('button', { class: 'link', type: 'button', onclick: () => stage('idle') }, '重来')));
+      if (name === 'done') { S.done[dayKey(new Date())] = 1; save(); }
+      if (name === 'done' || (done && name !== 'again')) return card.replaceChildren(...head('今天说过了'),
+        el('p', {}, '把第二遍存进“我的记录”，第一行写一句标题。'),
+        el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => stage('again') }, '再说一次'), look), week());
+      card.replaceChildren(...head('今天说这个，约 10 分钟'),
+        el('p', { class: 'sub' }, '第一遍 2 分钟，看稿，第二遍 1 分钟。'),
+        el('div', { class: 'row' }, el('button', { class: 'btn main', type: 'button', onclick: () => stage('first') }, '开始第一遍'),
+          el('button', { class: 'link', type: 'button', onclick: () => { S.skip += 1; save(); stage(name); } }, '换一题'), look), week());
+    };
+    stage('idle'); return card;
+  }
+  function luckCard() {
+    const box = el('div', { class: 'speak' });
+    const draw = () => {
+      let p; do { p = DB.picks[Math.floor(Math.random() * DB.picks.length)]; } while (p === luck); luck = p;
+      box.replaceChildren(el('p', { class: 'sub' }, p.group), el('p', { class: 'q' }, p.title), ...pickBody(p, true).filter(Boolean),
+        el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: draw }, '换一条')));
+    };
+    draw(); return box;
+  }
+  const today = () => [el('h1', {}, '今天'), speakCard(), el('h2', {}, '随手翻一条'), luckCard(),
+    el('h2', {}, '最值得先看的 12 条'), el('div', {}, G.top.map((n) => pickRow(PICK.get(n)))),
+    el('div', { class: 'foot' }, el('p', {}, `一共 ${NOTES.length} 条，记到 ${when(NOTES[NOTES.length - 1]).slice(0, -6)}。新写的记录不会自动出现在这里。`),
+      el('button', { class: 'link', type: 'button', onclick: () => { try { localStorage.removeItem(PASS_KEY); } catch { /* 没存过 */ } location.reload(); } }, '锁上，下次重新输口令'))];
+
+  /* ---------- 重要 ---------- */
+  const picks = (sub) => {
+    const i = Math.max(0, SHORT.findIndex((x) => x.id === sub)), part = PARTS[i], list = DB.picks.filter((p) => p.part === part);
+    return [el('h1', {}, part.replace(/^.、/, '')),
+      el('nav', { class: 'seg', 'aria-label': '主题' }, SHORT.map((x, k) => el('a', { href: '#picks/' + x.id, 'aria-current': k === i && 'true' }, x.name))),
+      SHORT[i].id === 'work' && el('h2', {}, '三个假设'), SHORT[i].id === 'work' && guide(G.career),
+      ...[...new Set(list.map((p) => p.group))].flatMap((g) => [el('h2', {}, g), el('div', {}, list.filter((p) => p.group === g).map(pickRow))]),
+      el('p', { class: 'foot' }, '宋体字是记录原文，其余的标题和说明是 Claude 加的。')];
+  };
+
+  /* ---------- 全部 ---------- */
+  const F = { q: '', tag: '', month: '', star: false, exam: false };
+  const HAY = new Map(NOTES.map((n) => [n.n, [n.text, ...(n.tags || []), ...(n.comments || []).map((c) => c.text)].join('\n').toLowerCase()]));
+  const isExam = (n) => (n.tags || []).some((t) => HIDE.has(t));
+  const noteRow = (n) => {
+    const text = n.text || '';
+    // 搜到的词在折叠部分里时直接展开，免得看不到
+    const deep = F.q && text.toLowerCase().indexOf(F.q.toLowerCase()) > 110;
+    return el('article', { class: 'note' }, el('div', { class: 'meta' }, el('time', {}, when(n).slice(5)), (n.tags || []).length > 0 && el('span', {}, n.tags.join('、')), starBtn(n)), ...fold(textBox(text, F.q), text, deep), ...extras(n));
+  };
+  function all() {
+    const list = el('div'), count = el('div', { class: 'count', role: 'status' }), end = el('div', { style: 'height:1px' });
+    let found = [], shown = 0;
+    const more = () => { list.append(...found.slice(shown, shown += 30).map(noteRow)); };
+    const watch = new IntersectionObserver((e) => { if (e[0].isIntersecting && shown < found.length) { more(); watch.unobserve(end); watch.observe(end); } }, { rootMargin: '900px' });
+    const run = () => {
+      const key = F.q.toLowerCase();
+      const base = NOTES.filter((n) => (!key || HAY.get(n.n).includes(key)) && (!F.tag || (n.tags || []).includes(F.tag)) && (!F.month || n.time.startsWith(F.month)) && (!F.star || S.stars.includes(n.n)));
+      const keep = F.exam || F.star || HIDE.has(F.tag); found = (keep ? base : base.filter((n) => !isExam(n))).reverse();
+      const cut = base.length - found.length;
+      count.replaceChildren(el('span', {}, found.length ? `${found.length} 条` : F.star ? '还没有收藏。在任何一条记录右上角点“收藏”。' : '没有找到，换个词试试。'));
+      if (cut || (F.exam && !F.star)) count.append(el('button', { class: 'link', type: 'button', onclick: () => { F.exam = !F.exam; run(); } }, F.exam ? '不看备考' : `另有 ${cut} 条备考，显示`));
+      list.replaceChildren(); shown = 0; more(); watch.unobserve(end); watch.observe(end);
+    };
+    const tags = new Map(); NOTES.forEach((n) => (n.tags || []).forEach((t) => tags.set(t, (tags.get(t) || 0) + 1)));
+    const months = [...new Set(NOTES.map((n) => n.time.slice(0, 7)))].reverse();
+    const pick = (label, value, opts, set) => { const s = el('select', { 'aria-label': label, onchange: () => { set(s.value); run(); scrollTo(0, 0); } }, el('option', { value: '' }, label), opts.map(([v, t]) => el('option', { value: v }, t))); s.value = value; return s; };
+    let wait = 0;
+    const input = el('input', { class: 'input', type: 'search', placeholder: '搜文字、标签、备注', 'aria-label': '搜索', autocomplete: 'off', enterkeyhint: 'search', oninput: () => { clearTimeout(wait); wait = setTimeout(() => { F.q = input.value.trim(); run(); }, 160); } });
+    input.value = F.q;
+    const star = el('button', { type: 'button', 'aria-pressed': String(F.star), onclick: () => { F.star = !F.star; star.setAttribute('aria-pressed', F.star); run(); } }, '收藏');
+    run();
+    return [el('h1', {}, '全部记录'), el('div', { class: 'tools' }, input, el('div', { class: 'filters' },
+      pick('所有标签', F.tag, [...tags].sort((a, b) => b[1] - a[1]).map(([t, c]) => [t, `${t}（${c}）`]), (v) => { F.tag = v; }),
+      pick('所有月份', F.month, months.map((m) => [m, `${m.slice(0, 4)}年${+m.slice(5)}月`]), (v) => { F.month = v; }), star)), count, list, end];
+  }
+
+  /* ---------- 学习 ---------- */
+  const learn = () => [el('h1', {}, '学习'), el('h2', {}, '我读出来的主线'), guide(G.line), el('h2', {}, '四周学法'), guide(G.plan)];
+
+  /* ---------- 切换栏目：记住每一栏看到哪里 ---------- */
+  const VIEWS = { today, picks, all, learn }, spot = {};
+  let now = null;
+  const route = () => {
+    const [name, sub] = (location.hash.slice(1) || 'today').split('/'), key = VIEWS[name] ? name : 'today';
+    const id = key + '/' + (sub || '');
+    if (now) spot[now] = scrollY;
+    clearInterval(timer); if ($('sheet').open) $('sheet').close();
+    $('view').replaceChildren(...VIEWS[key](sub).filter(Boolean));
+    document.querySelectorAll('#tabs a').forEach((a) => { if (a.hash === '#' + key) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    now = id; scrollTo(0, key === 'picks' ? 0 : spot[id] || 0);
+  };
+  addEventListener('hashchange', route);
+  $('lock').hidden = true; $('view').hidden = false; $('tabs').hidden = false;
+  route();
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+}
+
+/* ---------- 取密文、用口令解开（做法与 quiz844 相同） ---------- */
+(() => {
+  const fromB64 = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+  const norm = (t) => String(t).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const msg = (t) => { $('lockMsg').textContent = t; };
+  let pack = null;
+  async function open(pass) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: fromB64(pack.salt), iterations: pack.iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(pack.iv) }, key, fromB64(pack.data))));
+  }
+  async function attempt(pass, quiet) {
+    let db;
+    try { db = await open(pass); } catch { if (!quiet) msg('口令不对，再核对一下。'); return false; }
+    try { localStorage.setItem(PASS_KEY, pass); } catch { /* 存不了就每次输入 */ }
+    boot(db); return true;
+  }
+  const ask = () => { msg('记录是加密的，第一次打开要输入口令。口令只存在这台设备上。'); $('lockForm').hidden = false; };
+  $('lockForm').addEventListener('submit', async (e) => {
+    e.preventDefault(); if (!pack) return;
+    const pass = norm($('pass').value); if (!pass) { msg('请先输入口令。'); $('pass').focus(); return; }
+    $('unlock').disabled = true; msg('正在打开……'); await attempt(pass, false); $('unlock').disabled = false;
+  });
+  (async () => {
+    if (!window.crypto || !crypto.subtle) { msg('这个浏览器不支持解密，请用 Safari 或 Chrome 打开。'); return; }
+    try { const res = await fetch('data.enc'); if (!res.ok) throw new Error('data'); pack = await res.json(); }
+    catch { msg('记录没取到。第一次打开需要联网，连上网后重新打开一次。'); return; }
+    let saved = null; try { saved = localStorage.getItem(PASS_KEY); } catch { /* 没存过 */ }
+    if (!saved || !(await attempt(saved, true))) ask();
+  })();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { /* 没有离线缓存也能用 */ });
+})();
+</script>
+</body>
+</html>
