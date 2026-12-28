@@ -1,6 +1,6 @@
-// Anno Vitae 的离线存储（版本 c2bf6064cd52）。
+// Anno Vitae 的离线存储（版本 0b8ed892dc52）。
 // 先用设备上存的（没网也能开、有网也不必等）；有新版时在后台整套存好，下次打开生效。
-const FILES = ["./","assets/index-DA1MegST.js","assets/NotoSerifSC-subset-G-iP6_WR.woff2","assets/PinyonScript-Regular-HCoaxbyT.woff2","assets/index-D8adgTak.css","icon-180.png","icon-192.png","icon-512.png","icon.svg","manifest.webmanifest"];
+const FILES = ["./","assets/index-D3nDABPj.js","assets/NotoSerifSC-subset-DGQYVlKe.woff2","assets/PinyonScript-Regular-HCoaxbyT.woff2","assets/index-3J0XyGdr.css","icon-180.png","icon-192.png","icon-512.png","icon.svg","manifest.webmanifest"];
 const keyOf = (url) => new URL(url, self.registration.scope).pathname.replace(/index\.html$/, '');
 const KEEP = new Set(FILES.map(keyOf));
 
